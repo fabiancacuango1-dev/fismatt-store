@@ -14,16 +14,20 @@
    ════════════════════════════════════════════════════════════════════════ */
 
 :root {
-    --tinta: #050505;
-    --rojo: #d40000;
-    --rojo-osc: #a80000;
-    --texto: #2b2b2f;
-    --gris: #5f5f66;
-    --gris-claro: #8e8e93;
-    --linea: #e3e3e6;
-    --papel: #f5f5f7;
-    --verde: #17803d;
-    --fuente: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* Tema oscuro (08/12/2026): fondo casi negro, tarjetas sólidas, rojo de
+       acento. Igual que precios.html. Nada de vidrio ni transparencias. */
+    --tinta: #0a0a0b;        /* fondos más oscuros (cabecera, héroe, botones negros) */
+    --claro: #f4f4f5;        /* títulos y texto fuerte */
+    --rojo: #e0201b;
+    --rojo-osc: #ff3b30;     /* «hover»: sobre fondo oscuro el rojo se aclara */
+    --texto: #d4d4d8;
+    --gris: #a1a1aa;
+    --gris-claro: #71717a;
+    --linea: #2a2a30;
+    --papel: #131316;        /* tarjetas */
+    --papel2: #1b1b1f;       /* tarjetas dentro de tarjetas, cabeceras de tabla */
+    --verde: #4ade80;
+    --fuente: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -37,7 +41,7 @@ body {
     font-size: 16px;
     line-height: 1.6;
     color: var(--texto);
-    background: #fff;
+    background: var(--tinta);
     -webkit-font-smoothing: antialiased;
     overflow-wrap: break-word;
     overflow-x: clip;
@@ -383,3 +387,133 @@ a.tarjeta:hover { border-color: var(--tinta); transform: translateY(-2px); }
     html { scroll-behavior: auto; }
     * { transition: none !important; }
 }
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   TEMA OSCURO (08/12/2026) — el mismo aspecto de precios.html en todo el
+   sitio. Va al final para ganarle a las reglas de arriba, que se escribieron
+   para fondo blanco. Colores sólidos: nada de vidrio ni desenfoque.
+   ════════════════════════════════════════════════════════════════════════ */
+.cab { background: var(--tinta); border-bottom-color: var(--linea); }
+.nav a { color: var(--gris); font-weight: 500; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--claro); background: var(--papel2); }
+.btn-carrito { background: var(--claro); }
+.menu-panel { background: var(--papel); border: 1px solid var(--linea); box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+.menu-panel a { color: var(--claro); }
+.menu-panel a:hover { background: var(--papel2); }
+
+.btn { border-radius: 12px; font-weight: 700; }
+.btn-rojo:hover { background: var(--rojo-osc); }
+.btn-negro { background: var(--claro); color: var(--tinta); }
+.btn-negro:hover { background: #fff; color: var(--tinta); }
+.btn-blanco { background: var(--claro); color: var(--tinta); }
+.btn-blanco:hover { background: #fff; color: var(--tinta); }
+.btn-borde { background: var(--papel2); color: var(--claro); border-color: var(--linea); }
+.btn-borde:hover { background: #24242a; border-color: #3f3f46; }
+.btn-borde-claro { border-color: #3f3f46; color: var(--claro); }
+.btn-borde-claro:hover { background: var(--claro); color: var(--tinta); border-color: var(--claro); }
+
+.sec-suave { background: #0e0e10; }
+.sec-negra { background: var(--papel); }
+.sec-borde { border-top-color: var(--linea); }
+.ceja, .sec-negra .ceja { color: var(--rojo-osc); }
+.titulo, .sec-negra .titulo { color: var(--claro); }
+.bajada, .sec-negra .bajada { color: var(--gris); }
+
+.hero { border-bottom: 1px solid var(--linea); }
+.hero h1 em { color: var(--rojo-osc); }
+.hero .lead { color: var(--gris); }
+.hero-precio { color: var(--gris); }
+.hero-precio b { color: var(--claro); }
+.franja { background: var(--papel); color: var(--texto); border-bottom-color: var(--linea); }
+.franja li::before { color: var(--rojo-osc); }
+
+.tarjeta { background: var(--papel); border-color: var(--linea); }
+.sec-negra .tarjeta { background: var(--tinta); border-color: var(--linea); }
+.tarjeta h3, .sec-negra .tarjeta h3 { color: var(--claro); }
+.tarjeta p, .sec-negra .tarjeta p { color: var(--gris); }
+a.tarjeta:hover { border-color: #52525b; }
+.tarjeta .mas { color: var(--rojo-osc); }
+.etiqueta { background: var(--papel2); color: var(--claro); border: 1px solid var(--linea); }
+.etiqueta.roja { background: var(--rojo); border-color: var(--rojo); }
+.etiqueta.clara { background: var(--claro); color: var(--tinta); border-color: var(--claro); }
+.lista li, .sec-negra .lista li { color: var(--texto); }
+.lista li b { color: var(--claro); }
+.captura { border-color: var(--linea); box-shadow: 0 26px 60px -30px #000; }
+
+.red-nodo { background: var(--tinta); border-color: var(--linea); }
+.red-nodo b { color: var(--claro); }
+.red-lazo span { background: var(--papel); border-color: #3f3f46; }
+
+.plan { background: var(--papel); border-color: var(--linea); }
+.plan.destacado { background: #17100f; border: 1.5px solid var(--rojo); }
+.plan h3, .plan .cifra { color: var(--claro); }
+.tabla-caja { background: var(--papel); border-color: var(--linea); }
+.tabla th { background: var(--papel2); color: var(--gris); }
+.tabla td b, .tabla .p { color: var(--claro); }
+.tabla tr.res td, .tabla tr.res { background: #17100f; }
+.ejemplo { background: var(--papel); border-color: #3f3f46; }
+.ejemplo b, .ejemplo strong { color: var(--claro); }
+
+.indice a { background: var(--papel); border-color: var(--linea); color: var(--claro); }
+.indice a:hover { border-color: #52525b; }
+.modulo h3 { color: var(--claro); }
+.grupo-t { color: var(--rojo-osc); }
+
+.bajar { background: var(--papel); border-color: var(--linea); }
+.bajar:hover { border-color: #52525b; }
+.bajar .so { background: var(--papel2); border: 1px solid var(--linea); }
+.bajar b { color: var(--claro); }
+.bajar .fl { color: var(--rojo-osc); }
+.aviso { background: #211a08; border-color: #4d3b0d; color: #f5d27a; }
+.aviso a { color: #fff; }
+.pasos-inst li::before { background: var(--papel2); border: 1px solid var(--linea); }
+.pasos-inst b { color: var(--claro); }
+
+.faq summary { color: var(--claro); }
+.faq code { background: var(--papel2); color: var(--claro); }
+
+.grupo-tienda h2 { color: var(--claro); }
+.item { background: var(--papel); border-color: var(--linea); }
+.item.en { border-color: var(--rojo); }
+.item h3, .item .pr { color: var(--claro); }
+.cant { background: var(--papel2); border-color: #3f3f46; }
+.cant button { color: var(--claro); }
+.cant button:hover { background: #27272a; }
+.planes-radio label { background: var(--papel); border-color: var(--linea); }
+.planes-radio label:has(input:checked) { border-color: var(--rojo); box-shadow: inset 0 0 0 1px var(--rojo); background: #17100f; }
+.planes-radio b, .planes-radio strong { color: var(--claro); }
+.resumen { background: var(--papel); border: 1px solid var(--linea); }
+.lineas, .lineas li { border-color: var(--linea); }
+.campo input { background: var(--tinta); border-color: #3f3f46; }
+.barra-total { background: var(--papel); }
+@media (max-width: 979px) {
+    /* La barra del total no tapa la burbuja del chat (abajo a la derecha). */
+    .barra-total { padding-right: 92px; }
+}
+
+.pie { background: var(--tinta); border-top: 1px solid var(--linea); color: var(--gris); }
+.pie a { color: var(--texto); }
+.pie a:hover { color: var(--claro); }
+.pie .fin { border-top-color: var(--linea); }
+.pie .fin, .pie h4 { color: var(--gris-claro); }
+
+.prosa h1, .prosa h2, .prosa h3 { color: var(--claro); }
+.prosa a { color: var(--rojo-osc); }
+.nota { color: var(--gris); }
+
+/* Tienda con planes (08/12/2026) */
+.item .pr-periodo { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--tinta); border: 1px solid var(--linea); }
+.item .pr-periodo label { position: relative; padding: 8px 16px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--gris); cursor: pointer; }
+.item .pr-periodo input { position: absolute; opacity: 0; }
+.item .pr-periodo label:has(input:checked) { background: var(--claro); color: var(--tinta); }
+.item .pr-periodo label:has(input:focus-visible) { outline: 3px solid var(--rojo); outline-offset: 2px; }
+.planes-radio .pl-d { display: block; margin-top: 6px; font-size: 12.5px; color: var(--gris); line-height: 1.4; }
+.pl-cinta { display: inline-block; margin-left: 6px; background: var(--rojo); color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; vertical-align: 1px; }
+.pl-nota { font-size: 13.5px; color: var(--gris); margin: 4px 0 0; }
+.item .incl { font-size: 13px; font-weight: 700; color: var(--verde); }
+.item.incluido { opacity: .75; }
+.item.incluido .pr { text-decoration: line-through; color: var(--gris); }
+
+/* «hidden» gana siempre (la tienda oculta el contador de un módulo incluido) */
+[hidden] { display: none !important; }

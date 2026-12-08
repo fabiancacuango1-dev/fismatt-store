@@ -2,56 +2,72 @@
 
    Todo ocurre en el navegador del visitante. No hay servidor: lo que escribe
    (nombre, institución) no se envía a ningún sitio hasta que él mismo pulsa
-   «Enviar pedido por WhatsApp» o «Enviar por correo».
+   «Enviar pedido por el chat» o «Enviar por correo».
 
-   Los precios NO están aquí: se leen de la propia página (data-precio), que
-   sale de scripts/generar_sitio.py. Un solo lugar para cambiarlos. */
+   Planes (08/12/2026): Básico, Pro y Premium, anual o mensual, más módulos
+   sueltos a $10 al año ($1 al mes). Los precios se leen de la propia página
+   (data-precio = anual, data-precio-mes = mensual). Las otras herramientas
+   FISMATT son siempre anuales. */
 (function () {
     'use strict';
 
-    var CLAVE = 'sai_cotizacion_v1';
-    var WHATSAPP = '593983274499';
+    var CLAVE = 'sai_cotizacion_v2';
     var CORREO = 'rectores_federal09@icloud.com';
 
     var raiz = document.getElementById('tienda');
     if (!raiz) return;
+
+    // Lo que cada plan ya trae: esos módulos no se cobran aparte.
+    var INCLUIDOS = {
+        basico: [],
+        pro: ['familia'],
+        premium: ['familia', 'planificaciones']
+    };
+    var NOTAS = {
+        basico: 'Incluye una computadora con Windows o Mac: estudiantes, asistencia, calificaciones, informes y actas.',
+        pro: 'Incluye además el celular (Android o iPhone), SAI Familia y un módulo de autoridad a elegir: díganos cuál al enviar el pedido.',
+        premium: 'Incluye además una segunda computadora, Planificaciones, la extensión SAI Notas y un módulo de autoridad a elegir.'
+    };
 
     // ── Catálogo, leído del HTML ────────────────────────────────────────
     var planes = {};
     raiz.querySelectorAll('input[name="plan"]').forEach(function (r) {
         planes[r.value] = {
             nombre: r.dataset.nombre,
-            precio: parseFloat(r.dataset.precio),
-            periodo: r.dataset.periodo            // mes | año | único
+            anio: parseFloat(r.dataset.precio),
+            mes: parseFloat(r.dataset.precioMes)
         };
     });
     var articulos = {};
     raiz.querySelectorAll('[data-item]').forEach(function (el) {
         articulos[el.dataset.item] = {
             nombre: el.dataset.nombre,
-            precio: parseFloat(el.dataset.precio),
-            periodo: el.dataset.periodo,
+            anio: parseFloat(el.dataset.precio),
+            mes: el.dataset.precioMes ? parseFloat(el.dataset.precioMes) : null,
+            sigue: el.dataset.periodo === 'plan',   // módulo: se paga igual que el plan
             el: el
         };
     });
 
     // ── Estado ──────────────────────────────────────────────────────────
-    var estado = { plan: 'anual', docentes: 1, items: {}, pago: 'Transferencia bancaria' };
+    var estado = { plan: 'pro', periodo: 'anio', docentes: 1, items: {}, pago: 'Transferencia bancaria' };
     try {
         var g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
         if (g && typeof g === 'object') {
             if (planes[g.plan]) estado.plan = g.plan;
+            if (g.periodo === 'mes' || g.periodo === 'anio') estado.periodo = g.periodo;
             if (g.docentes >= 0) estado.docentes = Math.min(999, g.docentes | 0);
             for (var k in (g.items || {})) if (articulos[k]) estado.items[k] = Math.min(999, g.items[k] | 0);
             if (g.pago) estado.pago = String(g.pago);
         }
     } catch (e) { /* estado por defecto */ }
 
-    // Quien llega desde un botón «Elegir anual» de la portada trae el plan en
-    // la dirección (tienda.html?plan=anual).
+    // Desde Precios: tienda.html?plan=pro&periodo=mes
     try {
-        var pedido = new URLSearchParams(location.search).get('plan');
-        if (pedido && planes[pedido]) { estado.plan = pedido; if (estado.docentes < 1) estado.docentes = 1; }
+        var q = new URLSearchParams(location.search);
+        var pl = q.get('plan'), pe = q.get('periodo');
+        if (pl && planes[pl]) { estado.plan = pl; if (estado.docentes < 1) estado.docentes = 1; }
+        if (pe === 'mes' || pe === 'anio') estado.periodo = pe;
     } catch (e) { /* navegador sin URLSearchParams */ }
 
     function guardar() {
@@ -63,28 +79,26 @@
         var r = Math.round(v * 100) / 100;
         return '$' + (r % 1 === 0 ? String(r) : r.toFixed(2).replace('.', ','));
     }
-    function sufijo(periodo) {
-        return periodo === 'mes' ? ' al mes' : periodo === 'año' ? ' al año' : ' (pago único)';
-    }
+    function sufijo(periodo) { return periodo === 'mes' ? ' al mes' : ' al año'; }
+    function incluido(id) { return INCLUIDOS[estado.plan].indexOf(id) >= 0; }
 
     // ── Cálculo ─────────────────────────────────────────────────────────
     function lineas() {
         var out = [];
         if (estado.docentes > 0) {
             var p = planes[estado.plan];
-            out.push({
-                cant: estado.docentes,
-                nombre: 'Sistema Académico SAI — ' + p.nombre,
-                unit: p.precio, periodo: p.periodo,
-                total: p.precio * estado.docentes
-            });
+            var u = estado.periodo === 'mes' ? p.mes : p.anio;
+            out.push({ cant: estado.docentes, nombre: 'Sistema Académico SAI — ' + p.nombre,
+                       unit: u, periodo: estado.periodo === 'mes' ? 'mes' : 'año', total: u * estado.docentes });
         }
         Object.keys(articulos).forEach(function (id) {
-            var q = estado.items[id] | 0;
-            if (q > 0) {
-                var a = articulos[id];
-                out.push({ cant: q, nombre: a.nombre, unit: a.precio, periodo: a.periodo, total: a.precio * q });
-            }
+            var n = estado.items[id] | 0;
+            if (n <= 0) return;
+            var a = articulos[id];
+            if (a.sigue && incluido(id)) return;
+            var mensual = a.sigue && estado.periodo === 'mes';
+            var u = mensual ? a.mes : a.anio;
+            out.push({ cant: n, nombre: a.nombre, unit: u, periodo: mensual ? 'mes' : 'año', total: u * n });
         });
         return out;
     }
@@ -92,8 +106,7 @@
         var t = { hoy: 0, anual: 0, mensual: 0 };
         ls.forEach(function (l) {
             t.hoy += l.total;
-            if (l.periodo === 'año') t.anual += l.total;
-            if (l.periodo === 'mes') t.mensual += l.total;
+            if (l.periodo === 'año') t.anual += l.total; else t.mensual += l.total;
         });
         return t;
     }
@@ -110,6 +123,7 @@
             m.push('• ' + l.cant + ' × ' + l.nombre + ': ' + usd(l.total) + sufijo(l.periodo));
         });
         m.push('', 'Total a pagar ahora: ' + usd(t.hoy) + ' USD', 'Forma de pago: ' + estado.pago);
+        if (estado.plan !== 'basico') m.push('Módulo de autoridad incluido: (Inspección, Vicerrectorado, Rectorado, Secretaría o DECE)');
         if (c.nombre || c.institucion || c.ciudad) {
             m.push('');
             if (c.nombre) m.push('Nombre: ' + c.nombre);
@@ -125,25 +139,40 @@
     var elTotal = document.getElementById('r-total');
     var elRenueva = document.getElementById('r-renueva');
     var elInst = document.getElementById('r-institucion');
-    var btnWa = document.getElementById('b-wa');
+    var elNota = document.getElementById('pl-nota');
+    var btnChat = document.getElementById('b-chat');
     var btnCorreo = document.getElementById('b-correo');
     var btnPdf = document.getElementById('b-pdf');
     var insignia = document.querySelector('.btn-carrito .n');
 
     function pintar() {
-        // Controles
+        var mes = estado.periodo === 'mes';
         var base = raiz.querySelector('[data-base]');
         base.querySelector('output').textContent = estado.docentes;
         base.classList.toggle('en', estado.docentes > 0);
-        raiz.querySelectorAll('input[name="plan"]').forEach(function (r) { r.checked = (r.value === estado.plan); });
+        raiz.querySelectorAll('input[name="plan"]').forEach(function (r) {
+            r.checked = (r.value === estado.plan);
+            var lab = r.closest('label');
+            lab.querySelector('[data-pr-plan]').textContent = usd(mes ? planes[r.value].mes : planes[r.value].anio);
+            lab.querySelector('[data-pr-per]').textContent = mes ? '/mes' : '/año';
+        });
+        raiz.querySelectorAll('input[name="periodo"]').forEach(function (r) { r.checked = (r.value === estado.periodo); });
+        if (elNota) elNota.textContent = NOTAS[estado.plan];
+
         Object.keys(articulos).forEach(function (id) {
-            var q = estado.items[id] | 0;
-            articulos[id].el.querySelector('output').textContent = q;
-            articulos[id].el.classList.toggle('en', q > 0);
+            var a = articulos[id], n = estado.items[id] | 0, inc = a.sigue && incluido(id);
+            a.el.querySelector('output').textContent = n;
+            a.el.classList.toggle('en', n > 0 && !inc);
+            a.el.classList.toggle('incluido', inc);
+            var badge = a.el.querySelector('.incl'), cant = a.el.querySelector('.cant'), ct = a.el.querySelector('.cant-t');
+            if (badge) badge.hidden = !inc;
+            if (cant) cant.hidden = inc;
+            if (ct) ct.hidden = inc;
+            var pr = a.el.querySelector('[data-pr-modulo]');
+            if (pr) pr.innerHTML = (mes ? '$1' : '$10') + '<small>' + (mes ? 'al mes' : 'al año') + ', c/u</small>';
         });
         document.querySelectorAll('input[name="pago"]').forEach(function (r) { r.checked = (r.value === estado.pago); });
 
-        // Resumen
         var ls = lineas(), t = totales(ls), vacio = ls.length === 0;
         elLineas.innerHTML = '';
         ls.forEach(function (l) {
@@ -151,7 +180,7 @@
             var s = document.createElement('span');
             s.textContent = l.cant + ' × ' + l.nombre;
             var b = document.createElement('b');
-            b.textContent = usd(l.total);
+            b.textContent = usd(l.total) + (l.periodo === 'mes' ? '/mes' : '/año');
             li.appendChild(s); li.appendChild(b);
             elLineas.appendChild(li);
         });
@@ -163,20 +192,16 @@
         var ren = [];
         if (t.anual > 0) ren.push(usd(t.anual) + ' al año');
         if (t.mensual > 0) ren.push(usd(t.mensual) + ' al mes');
-        elRenueva.textContent = ren.length
-            ? 'Después se renueva: ' + ren.join(' y ') + '.'
-            : (vacio ? '' : 'Pago único: no se renueva.');
+        elRenueva.textContent = ren.length ? 'Después se renueva: ' + ren.join(' y ') + '.' : '';
         elInst.hidden = estado.docentes < 5;
 
-        var txt = encodeURIComponent(textoPedido());
-        btnWa.href = 'https://wa.me/' + WHATSAPP + '?text=' + txt;
-        btnCorreo.href = 'mailto:' + CORREO + '?subject=' + encodeURIComponent('Pedido FISMATT') + '&body=' + txt;
-        [btnWa, btnCorreo, btnPdf].forEach(function (b) { b.setAttribute('aria-disabled', vacio ? 'true' : 'false'); });
+        btnCorreo.href = 'mailto:' + CORREO + '?subject=' + encodeURIComponent('Pedido FISMATT') + '&body=' + encodeURIComponent(textoPedido());
+        [btnChat, btnCorreo, btnPdf].forEach(function (b) { b.setAttribute('aria-disabled', vacio ? 'true' : 'false'); });
 
         if (insignia) {
-            var n = estado.docentes;
-            for (var k in estado.items) n += estado.items[k] | 0;
-            insignia.textContent = n > 0 ? n : '';
+            var c = estado.docentes;
+            for (var k in estado.items) c += estado.items[k] | 0;
+            insignia.textContent = c > 0 ? c : '';
         }
         guardar();
     }
@@ -197,6 +222,7 @@
     });
     raiz.addEventListener('change', function (ev) {
         if (ev.target.name === 'plan') { estado.plan = ev.target.value; if (estado.docentes === 0) estado.docentes = 1; pintar(); }
+        if (ev.target.name === 'periodo') { estado.periodo = ev.target.value; pintar(); }
     });
     document.addEventListener('change', function (ev) {
         if (ev.target.name === 'pago') { estado.pago = ev.target.value; pintar(); }
@@ -204,6 +230,14 @@
     ['c-nombre', 'c-institucion', 'c-ciudad'].forEach(function (id) {
         var e = document.getElementById(id);
         if (e) e.addEventListener('input', pintar);
+    });
+
+    // ── Enviar el pedido por el chat de la página ───────────────────────
+    btnChat.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        if (!lineas().length) return;
+        if (window.FismattAbrirChat) window.FismattAbrirChat(textoPedido());
+        else location.href = btnCorreo.href;
     });
 
     // ── Cotización para imprimir o guardar como PDF ─────────────────────
@@ -226,16 +260,17 @@
         if (t.mensual > 0) ren.push(usd(t.mensual) + ' al mes');
 
         document.getElementById('cotizacion').innerHTML =
-            '<div class="mem"><div><h1>FISMATT</h1><div class="ch">Sistemas Educativos · fis-matt.com<br>WhatsApp +593 983 274 499</div></div>' +
+            '<div class="mem"><div><h1>FISMATT</h1><div class="ch">Sistemas Educativos · fis-matt.com<br>' + CORREO + '</div></div>' +
             '<div class="ch" style="text-align:right"><b>Cotización ' + num + '</b><br>' + esc(fecha) + '<br>Válida por 15 días</div></div>' +
             (c.nombre || c.institucion || c.ciudad
                 ? '<p class="ch"><b>Para:</b> ' + esc([c.nombre, c.institucion, c.ciudad].filter(Boolean).join(' · ')) + '</p>' : '') +
             '<table><thead><tr><th>Cant.</th><th>Descripción</th><th class="der">Precio</th><th class="der">Importe</th></tr></thead><tbody>' +
             filas + '<tr class="tot"><td colspan="3">Total a pagar ahora (USD)</td><td class="der">' + usd(t.hoy) + '</td></tr></tbody></table>' +
             (ren.length ? '<p class="ch">Renovación posterior: ' + ren.join(' y ') + '.</p>' : '') +
+            '<p class="ch">' + esc(NOTAS[estado.plan]) + '</p>' +
             '<p class="ch" style="margin-top:5mm"><b>Formas de pago:</b> transferencia bancaria, depósito o efectivo, tarjeta o PayPal. ' +
-            'Al confirmar el pedido por WhatsApp le enviamos los datos para pagar; con el comprobante recibe su clave de licencia ' +
-            'y la guía de instalación.</p>' +
+            'Al confirmar el pedido por el chat de fis-matt.com o por correo le enviamos los datos para pagar; con el comprobante recibe ' +
+            'su clave de licencia y la guía de instalación.</p>' +
             '<p class="ch">Precios individuales, por docente. Para instituciones preparamos una propuesta según el número de docentes.</p>';
         window.print();
     });

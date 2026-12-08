@@ -265,3 +265,27 @@
 .novedades { background: var(--papel); }
 .nov-titulo { font-size: clamp(1.3rem, 2.4vw, 1.6rem); }
 section[id], span[id] { scroll-margin-top: 120px; }
+
+/* ════ Tema oscuro (08/12/2026): lo que esta hoja pintaba sobre blanco ════ */
+.hero2 h1 em { color: var(--rojo-osc); }
+.hero2 .lead { color: var(--gris); }
+.hero2 .hero-img { border-color: var(--linea); }
+.franja { border-top: 1px solid var(--linea); }
+.novedades, .novedades.sec-suave { background: #0e0e10; }
+.nov-titulo, .nov-mas summary, .sub-t, .flujo h3, .interno h3, .tutos h3, .tutos b, .inst h3, .aliados h3, .recos h3, .recos figcaption b { color: var(--claro); }
+.nov-enlace { color: var(--rojo-osc); }
+.pasos .num { background: var(--tinta); color: var(--claro); border-color: #3f3f46; }
+.sec-suave .pasos .num { background: #0e0e10; }
+.atajos { background: var(--tinta); border-bottom-color: var(--linea); }
+.atajos a:hover { color: var(--claro); }
+.flujo li { background: var(--papel); border: 1px solid var(--linea); }
+.flujo-rol { background: var(--papel2); border: 1px solid var(--linea); color: var(--claro); }
+.flujo li:first-child .flujo-rol { border-color: var(--rojo); }
+.tutos a::before { background: var(--papel); border-color: var(--linea); color: var(--rojo-osc); }
+.tutos a:hover b, .mods > a.tarjeta:hover h3 { color: var(--rojo-osc); }
+.inst-pasos { background: var(--papel); border: 1px solid var(--linea); }
+.recos figure { background: var(--papel); border: 1px solid var(--linea); }
+.contacto-lista li { border-color: var(--linea) !important; }
+.contacto-lista a:hover { color: var(--rojo-osc); }
+/* El bloque de precios de la portada usa las clases de precios.css */
+.pr-en-portada .pr-planes, .pr-en-portada .pr-g3 { margin-top: 6px; }

@@ -1,0 +1,125 @@
+/* Precios — estilo oscuro, colores sólidos, acento rojo FISMATT */
+:root{
+  --pr-fondo:#0a0a0b; --pr-capa:#131316; --pr-capa2:#1b1b1f; --pr-borde:#2a2a30;
+  --pr-texto:#f4f4f5; --pr-suave:#a1a1aa; --pr-tenue:#71717a;
+  --pr-rojo:#e0201b; --pr-rojo2:#ff3b30; --pr-verde:#4ade80;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.pr{margin:0;background:var(--pr-fondo);color:var(--pr-texto);font:16px/1.55 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.pr a{color:inherit}
+.pr-wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* Cabecera */
+.pr-cab{position:sticky;top:0;z-index:20;background:var(--pr-fondo);border-bottom:1px solid var(--pr-borde)}
+.pr-cab-fila{display:flex;align-items:center;gap:28px;height:64px}
+.pr-marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:17px;letter-spacing:.02em}
+.pr-marca svg{width:30px;height:30px}
+.pr-nav{display:flex;gap:24px;margin-right:auto}
+.pr-nav a{text-decoration:none;color:var(--pr-suave);font-size:14.5px;font-weight:500}
+.pr-nav a:hover,.pr-nav a[aria-current]{color:var(--pr-texto)}
+
+/* Botones */
+.pr-btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;font:600 15px/1 inherit;font-family:inherit;padding:14px 22px;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.pr-btn:active{transform:translateY(1px)}
+.pr-chico{padding:10px 16px;font-size:14px;border-radius:10px}
+.pr-btn-rojo{background:var(--pr-rojo);color:#fff}
+.pr-btn-rojo:hover{background:var(--pr-rojo2)}
+.pr-btn-claro{background:var(--pr-texto);color:#0a0a0b}
+.pr-btn-claro:hover{background:#fff}
+.pr-btn-borde{background:var(--pr-capa2);color:var(--pr-texto);box-shadow:inset 0 0 0 1px var(--pr-borde)}
+.pr-btn-borde:hover{background:#24242a}
+
+/* Héroe */
+.pr-hero{padding:72px 0 36px;text-align:center}
+.pr-sobre{margin:0 0 14px;color:var(--pr-rojo2);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.pr-hero h1{margin:0;font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.pr-bajada{max-width:640px;margin:18px auto 0;color:var(--pr-suave);font-size:18px}
+.pr-bajada.izq{margin-left:0}
+.pr-controles{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;margin-top:36px}
+.pr-tabs,.pr-periodo{display:inline-flex;padding:4px;border-radius:12px;background:var(--pr-capa);box-shadow:inset 0 0 0 1px var(--pr-borde)}
+.pr-tabs button,.pr-periodo button{border:0;background:transparent;color:var(--pr-suave);font:600 14.5px inherit;font-family:inherit;padding:10px 18px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pr-tabs [aria-selected=true],.pr-periodo [aria-checked=true]{background:var(--pr-texto);color:#0a0a0b}
+.pr-ahorro{background:var(--pr-rojo);color:#fff;font-size:11.5px;padding:3px 7px;border-radius:6px;font-weight:700}
+
+/* Tarjetas de plan */
+.pr-planes{padding:18px 0 40px}
+.pr-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.pr-plan{position:relative;display:flex;flex-direction:column;background:var(--pr-capa);border:1px solid var(--pr-borde);border-radius:20px;padding:30px 28px 32px}
+.pr-plan h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.pr-para{margin:4px 0 0;color:var(--pr-suave);font-size:14.5px}
+.pr-precio{display:flex;align-items:flex-start;margin:26px 0 4px}
+.pr-moneda{font-size:26px;font-weight:700;margin-top:8px;color:var(--pr-suave)}
+.pr-num{font-size:64px;line-height:1;font-weight:800;letter-spacing:-.04em}
+.pr-per{align-self:flex-end;margin:0 0 9px 6px;color:var(--pr-suave);font-weight:500}
+.pr-equiv{margin:0 0 22px;color:var(--pr-tenue);font-size:13.5px;min-height:20px}
+.pr-plan .pr-btn{width:100%}
+.pr-lista{list-style:none;margin:26px 0 0;padding:22px 0 0;border-top:1px solid var(--pr-borde);display:grid;gap:12px;font-size:15px;color:#d4d4d8}
+.pr-lista li{position:relative;padding-left:28px}
+.pr-lista li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#1f2b22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%234ade80' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.pr-lista li.pr-todo{padding-left:0;color:var(--pr-texto);font-weight:600}
+.pr-lista li.pr-todo::before{display:none}
+.pr-lista b{color:var(--pr-texto)}
+
+.pr-destacado{background:#17100f;border:1.5px solid var(--pr-rojo);box-shadow:0 18px 50px -20px rgba(224,32,27,.55)}
+.pr-cinta{position:absolute;top:-13px;left:28px;background:var(--pr-rojo);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:999px}
+
+/* Módulos sueltos */
+.pr-modulos{margin-top:18px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--pr-capa);border:1px solid var(--pr-borde);border-radius:20px;padding:24px 28px}
+.pr-modulos h3{margin:0;font-size:18px}
+.pr-modulos p{margin:4px 0 0;color:var(--pr-suave);font-size:14.5px}
+.pr-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pr-chips span{background:var(--pr-capa2);border:1px solid var(--pr-borde);border-radius:999px;padding:7px 13px;font-size:13.5px;color:#d4d4d8}
+.pr-modulos-precio{text-align:right}
+.pr-modulos-precio b{display:block;font-size:34px;letter-spacing:-.03em}
+.pr-modulos-precio small{color:var(--pr-suave);font-size:13px}
+
+/* Instituciones */
+.pr-inst{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;background:var(--pr-capa);border:1px solid var(--pr-borde);border-radius:24px;padding:48px}
+.pr-inst h2{margin:0;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.025em;line-height:1.1}
+.pr-inst .pr-btn{margin-top:28px}
+.pr-lista-inst{margin:0;border-top:0;padding:0}
+
+/* Comparación */
+.pr-comparar{padding:56px 0 30px}
+.pr-h2{margin:0 0 26px;text-align:center;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em}
+.pr-h2.izq{text-align:left}
+.pr-tabla-caja{overflow-x:auto;border:1px solid var(--pr-borde);border-radius:20px;background:var(--pr-capa)}
+.pr-tabla{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
+.pr-tabla th,.pr-tabla td{padding:15px 22px;text-align:center;border-bottom:1px solid var(--pr-borde)}
+.pr-tabla tbody tr:last-child>*{border-bottom:0}
+.pr-tabla thead th{font-size:16px;padding-top:22px;padding-bottom:18px}
+.pr-tabla th[scope=row]{text-align:left;font-weight:500;color:#d4d4d8}
+.pr-tabla td.si{color:var(--pr-verde);font-weight:700}
+.pr-tabla td.no{color:var(--pr-tenue)}
+.pr-tabla .pr-col-pro{background:#17100f}
+.pr-tabla thead .pr-col-pro{color:var(--pr-rojo2)}
+.pr-grupo th{text-align:left!important;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pr-tenue);background:var(--pr-capa2);padding:10px 22px!important}
+
+/* Preguntas */
+.pr-faq{padding:56px 0}
+.pr-faq-g{display:grid;grid-template-columns:1fr 1.6fr;gap:40px}
+.pr-faq details{border-bottom:1px solid var(--pr-borde);padding:18px 0}
+.pr-faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.pr-faq summary::-webkit-details-marker{display:none}
+.pr-faq summary::after{content:"+";color:var(--pr-suave);font-size:22px;line-height:1}
+.pr-faq details[open] summary::after{content:"−"}
+.pr-faq details p{margin:10px 0 0;color:var(--pr-suave)}
+
+/* Cierre */
+.pr-final{padding:20px 0 80px}
+.pr-final .pr-wrap{text-align:center;background:var(--pr-capa);border:1px solid var(--pr-borde);border-radius:24px;padding:56px 22px}
+.pr-final h2{margin:0;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em}
+.pr-final p{color:var(--pr-suave);margin:10px 0 26px}
+.pr-pie{border-top:1px solid var(--pr-borde);padding:26px 0;color:var(--pr-tenue);font-size:13.5px}
+
+@media (max-width:960px){
+  .pr-g3{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  .pr-destacado{order:-1}
+  .pr-modulos{grid-template-columns:1fr;text-align:left}
+  .pr-modulos-precio{text-align:left}
+  .pr-inst,.pr-faq-g{grid-template-columns:1fr;padding:32px 24px}
+  .pr-nav{display:none}
+  .pr-cab-fila{justify-content:space-between}
+}
+.pr-final .pr-wrap{max-width:1136px}

@@ -1068,6 +1068,12 @@ def catalogo():
 
 
 if __name__ == '__main__':
+    import sys
+    # ⚠️ 08/12/2026: este generador quedó en la v5.42 y SIN la portada nueva,
+    # los planes Básico/Pro/Premium ni el chat. Desde a7cad84 las páginas se
+    # editan a mano. Ejecutarlo las devuelve a noviembre (pasó el 08/12).
+    if '--forzar' not in sys.argv:
+        sys.exit('generar_sitio.py está desactualizado: las páginas se editan a mano. Use --forzar solo si sabe lo que hace.')
     print('Generando fis-matt.com · SAI v%s' % VERSION)
     portada()
     tienda()
