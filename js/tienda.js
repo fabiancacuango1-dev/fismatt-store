@@ -5,7 +5,7 @@
    «Enviar pedido por el chat» o «Enviar por correo».
 
    Planes (08/12/2026): Básico, Pro y Premium, anual o mensual, más módulos
-   sueltos a $10 al año ($1 al mes). Los precios se leen de la propia página
+   sueltos a $15 al año (solo anual, también con plan mensual). Los precios se leen de la propia página
    (data-precio = anual, data-precio-mes = mensual). Las otras herramientas
    FISMATT son siempre anuales. */
 (function () {
@@ -96,7 +96,7 @@
             if (n <= 0) return;
             var a = articulos[id];
             if (a.sigue && incluido(id)) return;
-            var mensual = a.sigue && estado.periodo === 'mes';
+            var mensual = a.sigue && estado.periodo === 'mes' && a.mes != null;
             var u = mensual ? a.mes : a.anio;
             out.push({ cant: n, nombre: a.nombre, unit: u, periodo: mensual ? 'mes' : 'año', total: u * n });
         });
@@ -169,7 +169,7 @@
             if (cant) cant.hidden = inc;
             if (ct) ct.hidden = inc;
             var pr = a.el.querySelector('[data-pr-modulo]');
-            if (pr) pr.innerHTML = (mes ? '$1' : '$10') + '<small>' + (mes ? 'al mes' : 'al año') + ', c/u</small>';
+            if (pr) pr.innerHTML = usd(a.anio) + '<small>al año, c/u</small>';
         });
         document.querySelectorAll('input[name="pago"]').forEach(function (r) { r.checked = (r.value === estado.pago); });
 
