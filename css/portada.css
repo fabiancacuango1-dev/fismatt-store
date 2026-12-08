@@ -1,0 +1,267 @@
+/* ════════════════════════════════════════════════════════════════════════
+   FISMATT · SAI — la portada (index.html), encima de sai.css
+   ────────────────────────────────────────────────────────────────────────
+   Diciembre 2026. Revisión con las guías de Impeccable, Taste Skill y
+   Hallmark (lo que hace que una página «se vea hecha con IA»):
+   · Sin etiquetas rojas encima de cada título.
+   · Las novedades, en su propia sección y no como un muro en la portada.
+   · Los pasos como una secuencia, no como cuatro tarjetas iguales.
+   · Los módulos como un índice que se lee, no como una rejilla de cajas.
+   Se mantienen la identidad (negro, blanco, rojo), la tipografía del
+   sistema (cero descargas: la red de un colegio es lenta) y cada texto,
+   precio y enlace que ya tenía la página.
+   ════════════════════════════════════════════════════════════════════════ */
+
+::selection { background: var(--rojo); color: #fff; }
+
+/* ─── Portada ──────────────────────────────────────────────────────────── */
+.hero2 { border-bottom: 0; padding: 56px 0 0; overflow: hidden; }
+.hero2 .hero-grid { gap: 40px; align-items: end; }
+.hero2 h1 {
+    font-size: clamp(2.4rem, 7vw, 4.6rem);
+    line-height: .98;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+    max-width: 11ch;
+}
+.hero2 h1 em { color: #ff3b3b; }
+.hero2 .lead { margin-top: 22px; font-size: clamp(1.02rem, 1.6vw, 1.16rem); line-height: 1.55; color: #c9c9ce; max-width: 34rem; }
+.hero2 .hero-btns { margin-top: 30px; }
+.hero2 .hero-precio { margin-top: 16px; }
+.hero2 .hero-grid > div:first-child { padding-bottom: 56px; }
+
+/* La pantalla real del SAI sube desde abajo y se corta con el borde: se
+   lee como el programa abierto, no como una foto pegada en una tarjeta. */
+.hero-pantalla { align-self: end; }
+.hero2 .hero-img {
+    border-radius: 14px 14px 0 0;
+    border: 1px solid rgba(255,255,255,.16);
+    border-bottom: 0;
+    box-shadow: 0 -10px 60px -20px rgba(0,0,0,.6);
+}
+@media (min-width: 960px) {
+    .hero2 { padding-top: 76px; }
+    .hero2 .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .hero2 .hero-grid > div:first-child { padding-bottom: 88px; }
+    .hero-pantalla { margin-right: -120px; }
+}
+
+/* ─── Franja de hechos: rojo arriba, sin «✓» de texto ──────────────────── */
+.franja { background: #0d0d0f; border-top: 4px solid var(--rojo); }
+.franja ul { justify-content: flex-start; gap: 10px 34px; padding: 16px 0; }
+.franja li::before {
+    content: "";
+    display: inline-block;
+    width: 7px; height: 7px;
+    margin: 0 10px 2px 0;
+    background: var(--rojo);
+    vertical-align: middle;
+}
+
+/* ─── Novedades de la versión ──────────────────────────────────────────── */
+.novedades { padding: 64px 0; border-bottom: 1px solid var(--linea); }
+.nov-grid { display: grid; gap: 28px; }
+.nov-titulo { font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.1; color: var(--tinta); }
+.nov-bajada { margin-top: 12px; color: var(--gris); max-width: 26rem; }
+.nov-enlace { display: inline-block; margin-top: 18px; font-weight: 800; color: var(--rojo); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.nov-enlace:hover { color: var(--rojo-osc); }
+.nov-lista { counter-reset: nov; }
+.nov-lista li {
+    padding: 13px 0;
+    border-top: 1px solid var(--linea);
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--texto);
+}
+.nov-lista li:last-child { border-bottom: 1px solid var(--linea); }
+.nov-mas { margin-top: 18px; }
+.nov-mas summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 800;
+    color: var(--tinta);
+    padding: 10px 0;
+}
+.nov-mas summary::-webkit-details-marker { display: none; }
+.nov-mas summary::after { content: " +"; color: var(--rojo); }
+.nov-mas[open] summary::after { content: " −"; }
+.nov-lista-vieja li { font-size: 14px; color: var(--gris); padding: 9px 0; }
+@media (min-width: 900px) {
+    .novedades { padding: 88px 0; }
+    .nov-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; }
+    .nov-grid > div:first-child { position: sticky; top: 96px; align-self: start; }
+}
+
+/* ─── Títulos de sección: más aire arriba que abajo ────────────────────── */
+.titulo { text-wrap: balance; max-width: 22ch; }
+.centro .titulo { margin-left: auto; margin-right: auto; }
+.titulo-ch { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-bottom: 18px; }
+
+/* ─── Pasos: una secuencia sobre una línea ─────────────────────────────── */
+.pasos { display: grid; gap: 0; counter-reset: paso; }
+.pasos > li.tarjeta {
+    position: relative;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0 0 28px 58px;
+}
+.pasos > li.tarjeta::before {
+    content: "";
+    position: absolute;
+    left: 20px; top: 44px; bottom: 4px;
+    width: 2px;
+    background: var(--linea);
+}
+.pasos > li.tarjeta:last-child::before { display: none; }
+.pasos .num {
+    position: absolute; left: 0; top: 0;
+    width: 42px; height: 42px;
+    margin: 0;
+    background: #fff;
+    color: var(--tinta);
+    border: 2px solid var(--tinta);
+    font-size: 16px;
+}
+.pasos > li.tarjeta:first-child .num { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.pasos h3 { font-size: 18px; padding-top: 8px; }
+.pasos p { max-width: 30rem; }
+.sec-suave .pasos .num { background: var(--papel); }
+.sec-suave .pasos > li.tarjeta:first-child .num { background: var(--rojo); }
+@media (min-width: 900px) {
+    .pasos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+    .pasos > li.tarjeta { padding: 62px 0 0; }
+    .pasos > li.tarjeta::before { left: 50px; right: -22px; top: 20px; bottom: auto; width: auto; height: 2px; }
+    .pasos h3 { padding-top: 0; }
+}
+
+/* ─── Módulos: un índice que se lee ────────────────────────────────────── */
+.mods { display: grid; gap: 0 48px; }
+.mods > a.tarjeta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 18px;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--linea);
+    border-radius: 0;
+    padding: 20px 0;
+    text-decoration: none;
+}
+.mods > a.tarjeta h3 { grid-column: 1; margin: 0; font-size: 19px; }
+.mods > a.tarjeta p { grid-column: 1; }
+.mods > a.tarjeta .mas {
+    grid-column: 2; grid-row: 1 / span 2; align-self: center;
+    margin: 0;
+    font-size: 0;            /* solo la flecha; el texto queda para lectores de pantalla abajo */
+}
+.mods > a.tarjeta .mas::before { content: "→"; font-size: 22px; color: var(--gris-claro); transition: transform .2s cubic-bezier(.2,.7,.2,1), color .2s; display: inline-block; }
+.mods > a.tarjeta:hover h3 { color: var(--rojo); }
+.mods > a.tarjeta:hover .mas::before { color: var(--rojo); transform: translateX(6px); }
+.mods > a.tarjeta:focus-visible { outline-offset: 4px; }
+@media (min-width: 820px) {
+    .mods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mods > a.tarjeta:nth-last-child(-n+2) { border-bottom: 1px solid var(--linea); }
+}
+@media (max-width: 819px) {
+    .mods > a.tarjeta:last-child { border-bottom: 1px solid var(--linea); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mods > a.tarjeta .mas::before { transition: none; }
+}
+
+/* ════ Segunda vuelta (07/12): más información, letra más contenida ════ */
+
+/* Tamaños: el dueño pidió títulos menos grandes y más contenido. */
+.hero2 h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -.03em; max-width: 13ch; }
+.hero2 .hero-precio a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.titulo { font-size: clamp(1.55rem, 3vw, 2.15rem); max-width: none; }
+.sec { padding: 56px 0; }
+@media (min-width: 800px) { .sec { padding: 76px 0; } }
+.cabeza { margin-bottom: 30px; }
+.sub-t { font-size: 19px; font-weight: 900; color: var(--tinta); margin: 40px 0 14px; letter-spacing: -.01em; }
+
+/* Atajos de la página: se queda pegado bajo la cabecera. */
+.atajos { position: sticky; top: 63px; z-index: 40; background: #fff; border-bottom: 1px solid var(--linea); }
+.atajos .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.atajos .wrap::-webkit-scrollbar { display: none; }
+.atajos a { flex: none; padding: 13px 12px; font-size: 14px; font-weight: 700; color: var(--gris); text-decoration: none; border-bottom: 2px solid transparent; }
+.atajos a:hover { color: var(--tinta); border-bottom-color: var(--rojo); }
+
+/* Cómo funciona: el recorrido de la información. */
+.flujo { display: grid; gap: 14px; counter-reset: f; }
+.flujo li { position: relative; background: var(--papel); border-radius: 14px; padding: 22px 22px 22px; }
+.flujo-rol { display: inline-block; font-size: 12.5px; font-weight: 800; color: #fff; background: var(--tinta); padding: 4px 10px; border-radius: 999px; }
+.flujo li:first-child .flujo-rol { background: var(--rojo); }
+.flujo h3 { margin-top: 12px; font-size: 18px; font-weight: 900; color: var(--tinta); }
+.flujo p { margin-top: 6px; color: var(--gris); font-size: 15px; }
+@media (min-width: 900px) {
+    .flujo { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; }
+    .flujo li:not(:last-child)::after {
+        content: "→"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%);
+        color: var(--rojo); font-weight: 900; font-size: 20px;
+    }
+}
+.interno { display: grid; gap: 22px; margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--linea); }
+.interno h3 { font-size: 16px; font-weight: 900; color: var(--tinta); }
+.interno p { margin-top: 6px; color: var(--gris); font-size: 15px; }
+@media (min-width: 900px) { .interno { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; } }
+
+/* Videos y tutoriales. */
+.videos-grid { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 900px) { .videos-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; } }
+.tutos h3 { font-size: 16px; font-weight: 900; color: var(--tinta); margin-bottom: 6px; }
+.tutos ul { list-style: none; padding: 0; margin: 0; }
+.tutos li { border-top: 1px solid var(--linea); }
+.tutos li:last-child { border-bottom: 1px solid var(--linea); }
+.tutos a { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px; padding: 13px 0; text-decoration: none; }
+.tutos a::before {
+    content: "→"; grid-row: 1 / span 2; align-self: center;
+    width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1px solid var(--linea);
+    display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; color: var(--rojo);
+}
+.tutos b { color: var(--tinta); font-size: 15.5px; }
+.tutos small { color: var(--gris); font-size: 13.5px; }
+.tutos a:hover b { color: var(--rojo); }
+
+/* Para instituciones. */
+.inst { display: grid; gap: 30px; }
+.inst h3 { font-size: 18px; font-weight: 900; color: var(--tinta); margin-bottom: 10px; }
+.inst-pasos { background: var(--papel); border-radius: 16px; padding: 26px; }
+.inst-pasos ol { margin: 0 0 22px; padding-left: 22px; list-style: decimal; display: grid; gap: 10px; color: var(--texto); }
+.inst-pasos li::marker { color: var(--rojo); font-weight: 900; }
+@media (min-width: 900px) { .inst { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; } }
+
+/* Colegios aliados y recomendaciones: solo se ven cuando tengan datos
+   reales. Mientras dicen «data-pendiente», en la página publicada no salen;
+   en la muestra (?muestra) se ven para revisar el diseño. */
+[data-pendiente] { display: none; }
+.muestra [data-pendiente] { display: block; outline: 2px dashed #f0a000; outline-offset: 10px; }
+.aliados, .recos { margin-top: 56px; }
+.aliados h3, .recos h3 { font-size: 18px; font-weight: 900; color: var(--tinta); margin-bottom: 16px; }
+.aliados ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.aliados li { display: flex; align-items: center; justify-content: center; min-height: 84px; border: 1px solid var(--linea); border-radius: 12px; color: var(--gris-claro); font-size: 13px; text-align: center; padding: 10px; }
+@media (min-width: 800px) { .aliados ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.recos-grid { display: grid; gap: 16px; }
+@media (min-width: 900px) { .recos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.recos figure { margin: 0; background: var(--papel); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.recos blockquote { margin: 0; font-size: 16px; line-height: 1.55; color: var(--texto); }
+.recos figcaption b { display: block; color: var(--tinta); }
+.recos figcaption span { font-size: 13.5px; color: var(--gris); }
+
+/* Contacto. */
+.contacto { display: grid; gap: 26px; }
+@media (min-width: 900px) { .contacto { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; } }
+.contacto-lista { list-style: none; padding: 0; margin: 0; }
+.contacto-lista li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid #2a2a2e; }
+.contacto-lista li:last-child { border-bottom: 1px solid #2a2a2e; }
+.contacto-lista span { color: #9a9aa0; font-size: 14px; font-weight: 700; }
+.contacto-lista a { color: #fff; font-weight: 800; text-decoration: none; overflow-wrap: anywhere; }
+.contacto-lista a:hover { color: #ff5a5a; }
+@media (max-width: 420px) { .contacto-lista li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Novedades, más discretas al final. */
+.novedades { background: var(--papel); }
+.nov-titulo { font-size: clamp(1.3rem, 2.4vw, 1.6rem); }
+section[id], span[id] { scroll-margin-top: 120px; }
