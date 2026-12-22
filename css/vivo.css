@@ -94,7 +94,7 @@ td.dm-res.baja { color: #b91c1c; } td.dm-res.media { color: #7a4a00; }
 .demo[data-hoja="palabras"] .pp-nota { font-size: 21px; }
 .pp-texto { margin-top: 10px; min-height: 66px; }
 .pp-texto.alerta { color: #a81919; }
-.pp-firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; text-align: center; font-size: 13px; color: #4b4b4b; }
+.pp-firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 40px; text-align: center; font-size: 13px; color: #4b4b4b; }
 .pp-firmas span { border-top: 1px solid #1b1b1b; padding-top: 4px; }
 @media (prefers-reduced-motion: no-preference) {
     .dm-papel.nuevo { animation: sale .42s cubic-bezier(.16,.84,.3,1); }
