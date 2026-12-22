@@ -9,11 +9,14 @@
 
    Reglas para quien lo toque:
    · Nada que oculte contenido hasta que cargue JavaScript.
-   · Tipografía del sistema: cero descargas.
+   · Texto con la tipografía del sistema. Solo los títulos descargan una
+     (13 KB, de este mismo sitio) y se leen aunque no llegue.
    · Identidad: negro #050505, blanco, rojo #d40000.
    ════════════════════════════════════════════════════════════════════════ */
 
+@font-face { font-family: "Jakarta SAI"; src: url("../assets/fonts/jakarta-700.woff") format("woff"); font-weight: 700 900; font-display: swap; }
 :root {
+    --titular: "Jakarta SAI", var(--fuente);   /* títulos: la letra del programa, 13 KB servidos aquí mismo */
     /* Tema oscuro (08/12/2026): fondo casi negro, tarjetas sólidas, rojo de
        acento. Igual que precios.html. Nada de vidrio ni transparencias. */
     --tinta: #0a0a0b;        /* fondos más oscuros (cabecera, héroe, botones negros) */
@@ -517,3 +520,6 @@ a.tarjeta:hover { border-color: #52525b; }
 
 /* «hidden» gana siempre (la tienda oculta el contador de un módulo incluido) */
 [hidden] { display: none !important; }
+
+/* Títulos con la letra del programa (22/12/2026). */
+h1, h2, h3 { font-family: var(--titular); font-weight: 700; }

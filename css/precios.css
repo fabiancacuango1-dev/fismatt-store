@@ -123,3 +123,7 @@ body.pr{margin:0;background:var(--pr-fondo);color:var(--pr-texto);font:16px/1.55
   .pr-cab-fila{justify-content:space-between}
 }
 .pr-final .pr-wrap{max-width:1136px}
+
+/* Títulos con la letra del programa, igual que la portada. */
+@font-face{font-family:"Jakarta SAI";src:url("../assets/fonts/jakarta-700.woff") format("woff");font-weight:700 900;font-display:swap}
+.pr :is(h1,h2,h3){font-family:"Jakarta SAI",Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700}

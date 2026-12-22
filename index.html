@@ -12,20 +12,21 @@
 <meta property="og:description" content="Sistema Académico Institucional (SAI): estudiantes, asistencia, calificaciones, planificaciones e informes en su computadora, sin internet. Planes Básico $20, Pro $35 y Premium $50 al año, o desde $3 al mes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fis-matt.com/">
-<meta property="og:image" content="https://fis-matt.com/assets/img/productos/app-estudiantes.png">
+<meta property="og:image" content="https://fis-matt.com/assets/img/sai/compartir.jpg">
 <meta property="og:site_name" content="FISMATT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="css/sai.css?v=20261208a">
+<link rel="stylesheet" href="css/sai.css?v=20261222a">
 <script>if(/[?&]muestra\b/.test(location.search))document.documentElement.classList.add("muestra")</script>
-<link rel="stylesheet" href="css/portada.css?v=20261208a">
-<link rel="stylesheet" href="css/precios.css?v=20261208a">
+<link rel="stylesheet" href="css/portada.css?v=20261222a">
+<link rel="stylesheet" href="css/precios.css?v=20261222a">
+<link rel="stylesheet" href="css/vivo.css?v=20261222a">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "SoftwareApplication",
  "name": "FISMATT Sistema Académico Institucional (SAI)",
- "operatingSystem": "Windows, macOS, Android",
+ "operatingSystem": "Windows, macOS, Android, iOS",
  "applicationCategory": "EducationalApplication",
  "softwareVersion": "5.65.3",
  "offers": {
@@ -48,119 +49,124 @@
 <header class="cab">
   <div class="wrap cab-fila">
     <a class="marca" href="index.html" aria-label="FISMATT, inicio"><svg viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="11" fill="#e0201b"/><path fill="#fff" d="M13 11h31l-5 7H22v6h15l-5 7H22v12h-9z"/></svg><span><b>FISMATT</b><small>Sistemas educativos</small></span></a>
-    <nav class="nav" aria-label="Principal"><a href="index.html#como-funciona">Cómo funciona</a><a href="index.html#videos">Videos</a><a href="index.html#instituciones">Instituciones</a><a href="modulos.html">Módulos</a><a href="precios.html">Precios</a><a href="index.html#contacto">Contacto</a></nav>
+    <nav class="nav" aria-label="Principal"><a href="#formatos">Formatos</a><a href="#videos">Videos</a><a href="modulos.html">Módulos</a><a href="#instituciones">Instituciones</a><a href="precios.html">Precios</a><a href="#descargar">Descargar</a></nav>
     <div class="cab-acc">
       <a class="btn-carrito" href="tienda.html">Cotización <span class="n"></span></a>
       <details class="menu">
         <summary aria-label="Menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-        <div class="menu-panel"><a href="index.html#como-funciona">Cómo funciona</a><a href="index.html#videos">Videos</a><a href="index.html#instituciones">Instituciones</a><a href="modulos.html">Módulos</a><a href="precios.html">Precios</a><a href="index.html#contacto">Contacto</a><a href="descargar.html">Descargar</a><a href="tienda.html">Tienda y cotización</a></div>
+        <div class="menu-panel"><a href="#formatos">Formatos</a><a href="#videos">Videos</a><a href="modulos.html">Módulos</a><a href="#instituciones">Instituciones</a><a href="precios.html">Precios</a><a href="#descargar">Descargar</a><a href="tienda.html">Tienda y cotización</a><a href="#contacto">Contacto</a></div>
       </details>
     </div>
   </div>
 </header>
 <main>
-<section class="hero hero2">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>El sistema que mueve <em>toda una institución.</em></h1>
-      <p class="lead">El Sistema Académico Institucional (SAI) reúne estudiantes, calificaciones, asistencia, planificaciones e informes en un solo programa para su computadora. Funciona sin internet y sus datos se quedan con usted.</p>
-      <div class="hero-btns">
-        <a class="btn btn-rojo" href="descargar.html">Descargar gratis</a>
-        <a class="btn btn-borde-claro" href="#videos">Ver cómo funciona</a>
-      </div>
-      <p class="hero-precio">Desde <b>$20 al año</b> o <b>$3 al mes</b> por docente &middot; Windows y Mac &middot; <a href="#instituciones">Propuesta para instituciones</a></p>
-    </div>
-    <div class="hero-pantalla"><img class="hero-img" src="assets/img/web/estudiantes-1100.webp" srcset="assets/img/web/estudiantes-640.webp 640w, assets/img/web/estudiantes-1100.webp 1100w" sizes="(min-width: 960px) 620px, 92vw" width="1100" height="688" alt="El SAI con la lista de estudiantes de un curso" fetchpriority="high"></div>
+<section class="hero vivo" id="inicio">
+ <div class="wrap vivo-cab">
+  <h1>Ponga la nota. <em>El informe sale solo.</em></h1>
+  <div>
+   <p class="lead">El SAI es el sistema académico para docentes e instituciones del Ecuador. Pruébelo aquí mismo: esta hoja funciona.</p>
+   <div class="hero-btns"><a class="btn btn-rojo" href="#descargar">Descargar el SAI</a><a class="btn btn-borde-claro" href="#precio">Ver precios</a></div>
   </div>
+ </div>
+ <div class="wrap">
+  <div class="demo" id="demo" role="group" aria-label="Demostración de la hoja de calificaciones">
+   <div class="dm-hoja">
+    <div class="dm-barra">
+     <p><b class="dm-curso">9.º EGB «A»</b><span class="dm-materia">Matemática</span></p>
+     <div class="dm-tabs" role="group" aria-label="Tipo de hoja"><button type="button" data-ver="numeros" aria-pressed="true">Con números</button><button type="button" data-ver="palabras" aria-pressed="false">Cívica</button><button type="button" data-ver="letras" aria-pressed="false">Con letras</button></div>
+    </div>
+    <div class="dm-marco"><table class="dm-tabla"></table>
+     <noscript><img src="assets/img/sai/sabana-1400.webp" width="1400" height="641" alt="Calificaciones de todo un curso en el SAI"></noscript></div>
+    <div class="dm-pista"></div>
+   </div>
+   <div class="dm-mesa">
+    <div class="dm-papel">
+     <p class="pp-inst">Unidad Educativa Los Andes</p>
+     <p class="pp-titulo">Informe de calificaciones</p>
+     <p class="pp-quien"><b class="pp-est"></b><span class="pp-cur"></span></p>
+     <dl class="pp-filas"></dl>
+     <p class="pp-total"><span class="pp-rot">Nota del trimestre</span><b class="pp-nota"></b></p>
+     <p class="pp-texto"></p>
+     <p class="pp-firmas"><span>Docente</span><span>Representante</span></p>
+    </div>
+   </div>
+   <div class="dm-menu" role="group" hidden></div>
+   <p class="dm-voz oculto-visual" aria-live="polite"></p>
+  </div>
+  <p class="dm-nota">Demostración con estudiantes ficticios y las mismas cuentas del SAI. El programa completo hace mucho más.</p>
+ </div>
 </section>
-
 <div class="franja"><div class="wrap"><ul>
-  <li>Funciona sin internet</li><li>Windows y Mac</li><li>Sus datos, en su computadora</li><li>Hecho para la normativa del Ecuador</li><li>Atención por chat</li>
+ <li>Funciona sin internet</li><li>Windows, Mac, Android y iPhone</li><li>Sus datos, en su computadora</li><li>Con la normativa del Ecuador</li><li>Desde $20 al año por docente</li>
 </ul></div></div>
-
-<nav class="atajos" aria-label="En esta página"><div class="wrap"><a href="#como-funciona">Cómo funciona</a><a href="#videos">Videos y tutoriales</a><a href="#instituciones">Para instituciones</a><a href="#modulos">Módulos</a><a href="#precio">Precios</a><a href="#descargar">Descargar</a><a href="#contacto">Contacto</a></div></nav>
-
-<section class="sec" id="como-funciona">
-  <div class="wrap">
-    <div class="cabeza">
-      <h2 class="titulo">Cómo funciona en una institución</h2>
-      <p class="bajada">Cada persona trabaja en su propio módulo. Lo que registra el docente llega solo a quien lo necesita, sin volver a escribirlo.</p>
-    </div>
-    <ol class="flujo">
-      <li><span class="flujo-rol">Docente</span><h3>Registra el día a día</h3><p>Asistencia, calificaciones, planificaciones y boletines de sus cursos.</p></li>
-      <li><span class="flujo-rol">Tutor de curso</span><h3>Recibe todo el curso</h3><p>Las notas y la asistencia de cada asignatura le llegan solas. Arma la junta de curso y las actas.</p></li>
-      <li><span class="flujo-rol">Autoridades</span><h3>Ven la institución</h3><p>Inspección, Vicerrectorado, Rectorado, Secretaría y DECE, cada uno con su módulo.</p></li>
-      <li><span class="flujo-rol">Familias</span><h3>Siguen a su hijo</h3><p>Notas y asistencia en el portal web y en la app SAI Familia. Incluido en Pro y Premium.</p></li>
-    </ol>
-    <div class="interno">
-      <div><h3>Dónde quedan los datos</h3><p>En la computadora de cada docente. El trabajo diario no necesita internet.</p></div>
-      <div><h3>Cómo se conectan los equipos</h3><p>El celular y la segunda computadora se emparejan una vez y se sincronizan por la WiFi. Un código de la institución une a docentes y autoridades.</p></div>
-      <div><h3>Qué pasa si algo falla</h3><p>Copia de respaldo automática cada media hora y al cerrar. Actualizar no toca la carpeta de datos.</p></div>
-    </div>
+<section class="sec" id="formatos"><span id="producto"></span>
+ <div class="wrap">
+  <div class="cabeza"><h2 class="titulo">Cada asignatura con su propia hoja</h2><p class="bajada">Cívica no se califica como Matemática, ni Inicial como Bachillerato. El SAI ya trae el formato de cada una.</p></div>
+  <div class="fm" role="table" aria-label="Formatos de calificación">
+   <div class="fm-f fm-c" role="row"><span role="columnheader">Usted da</span><span role="columnheader">Se califica con</span><span role="columnheader">Le entrega</span><span role="columnheader"></span></div>
+   <div class="fm-f" role="row"><h3 role="cell">Inicial y Preparatoria</h3><p role="cell">Destrezas oficiales por ámbito, con letras de A+ a E&minus; y NE</p><p role="cell">Informe por niño en una hoja, resumen del curso y Excel para subir a Académico</p><span role="cell"><a href="#demo" data-probar="letras" aria-label="Probar la hoja de Inicial y Preparatoria">Probar</a></span></div>
+   <div class="fm-f" role="row"><h3 role="cell">Elemental (2.º a 4.º)</h3><p role="cell">Con letras; el resultado del año es de promoción automática</p><p role="cell">Hoja de valoraciones, resumen y boletín</p><span role="cell"><a href="#demo" data-probar="letras" aria-label="Probar la hoja de Elemental (2.º a 4.º)">Probar</a></span></div>
+   <div class="fm-f" role="row"><h3 role="cell">5.º EGB a Bachillerato</h3><p role="cell">Insumos 70 %, proyecto 15 % y examen 15 %, cortado a dos decimales</p><p role="cell">Informe con análisis y gráfico, boletín y cuadro anual</p><span role="cell"><a href="#demo" data-probar="numeros" aria-label="Probar la hoja de 5.º EGB a Bachillerato">Probar</a></span></div>
+   <div class="fm-f" role="row"><h3 role="cell">Cívica y Acompañamiento</h3><p role="cell">Siempre, Frecuentemente, Ocasionalmente o Nunca, por habilidad</p><p role="cell">Informe por estudiante y del curso, y Excel</p><span role="cell"><a href="#demo" data-probar="palabras" aria-label="Probar la hoja de Cívica y Acompañamiento">Probar</a></span></div>
+   <div class="fm-f" role="row"><h3 role="cell">Orientación Vocacional (OVP)</h3><p role="cell">Por indicadores; el literal se genera solo</p><p role="cell">Informe con su leyenda y notas para el tutor</p><span role="cell"></span></div>
+   <div class="fm-f" role="row"><h3 role="cell">Optativas y Animación a la lectura</h3><p role="cell">Letra con su equivalente, sin entrar al promedio</p><p role="cell">Informe y Excel del colegio</p><span role="cell"></span></div>
   </div>
+ </div>
 </section>
-
-<section class="sec sec-suave sec-borde" id="videos"><span id="video"></span><span id="tutoriales"></span>
-  <div class="wrap">
-    <div class="cabeza">
-      <h2 class="titulo">Videos y tutoriales</h2>
-      <p class="bajada">Véalo funcionando antes de instalarlo, y aprenda cada paso cuando ya lo tenga.</p>
-    </div>
-    <div class="videos-grid">
-      <div class="video" data-yt="ak2QLxrOCpg" data-titulo="El sistema que todo docente necesita">
-        <img src="assets/img/web/notas-1100.webp" srcset="assets/img/web/notas-640.webp 640w, assets/img/web/notas-1100.webp 1100w" sizes="(min-width: 900px) 680px, 92vw" width="1100" height="688" alt="" loading="lazy" decoding="async">
-        <button type="button"><span aria-hidden="true">&#9654;</span>Recorrido por el SAI</button>
-      </div>
-      <div class="tutos">
-        <h3>Paso a paso</h3>
-        <ul>
-          <li><a href="descargar.html#instalar"><b>Instalar en Windows</b><small>Seis pasos, con el aviso de «Windows protegió su PC»</small></a></li>
-          <li><a href="descargar.html"><b>Instalar en Mac</b><small>Arrastrar a Aplicaciones y el aviso «está dañada»</small></a></li>
-          <li><a href="#como-comprar"><b>Activar la licencia</b><small>Dónde escribir la clave que le enviamos</small></a></li>
-          <li><a href="modulos.html#estudiantes"><b>Subir la lista de estudiantes</b><small>Excel, PDF, Word o el archivo del Ministerio</small></a></li>
-          <li><a href="modulos.html#calificaciones"><b>Calificaciones e informes</b><small>Insumos, proyecto, examen y el informe del trimestre</small></a></li>
-          <li><a href="modulos.html#sincronizar"><b>Conectar el celular</b><small>Emparejar una vez con el código QR</small></a></li>
-        </ul>
-      </div>
-    </div>
+<section class="docs" id="documentos">
+ <div class="wrap">
+  <div class="cabeza"><h2 class="titulo">Listos para firmar</h2><p class="bajada">Estos documentos salieron del SAI, con datos de ejemplo. Los suyos llevan el membrete de su institución. Toque uno para verlo completo.</p></div>
+ </div>
+ <ul class="docs-tira" tabindex="0" aria-label="Documentos que genera el SAI">
+  <li><a href="assets/img/sai/doc-informe-1100.webp" data-doc="Informe de calificaciones"><img src="assets/img/sai/doc-informe-640.webp" srcset="assets/img/sai/doc-informe-640.webp 640w, assets/img/sai/doc-informe-1100.webp 1100w" sizes="(min-width: 900px) 330px, 68vw" width="1100" height="1556" alt="Informe de calificaciones generado por el SAI" loading="lazy" decoding="async"><b>Informe de calificaciones</b><span>Con el análisis del curso y su gráfico</span></a></li>
+  <li><a href="assets/img/sai/doc-alerta-1100.webp" data-doc="Alerta temprana"><img src="assets/img/sai/doc-alerta-640.webp" srcset="assets/img/sai/doc-alerta-640.webp 640w, assets/img/sai/doc-alerta-1100.webp 1100w" sizes="(min-width: 900px) 330px, 68vw" width="1100" height="1556" alt="Alerta temprana generado por el SAI" loading="lazy" decoding="async"><b>Alerta temprana</b><span>Para el representante, lista para firmar</span></a></li>
+  <li><a href="assets/img/sai/doc-junta-1100.webp" data-doc="Acta de Junta de Curso"><img src="assets/img/sai/doc-junta-640.webp" srcset="assets/img/sai/doc-junta-640.webp 640w, assets/img/sai/doc-junta-1100.webp 1100w" sizes="(min-width: 900px) 330px, 68vw" width="1100" height="1556" alt="Acta de Junta de Curso generado por el SAI" loading="lazy" decoding="async"><b>Acta de Junta de Curso</b><span>Con las notas de todos los docentes</span></a></li>
+  <li><a href="assets/img/sai/doc-aprendizajes-1100.webp" data-doc="Informe de aprendizajes"><img src="assets/img/sai/doc-aprendizajes-640.webp" srcset="assets/img/sai/doc-aprendizajes-640.webp 640w, assets/img/sai/doc-aprendizajes-1100.webp 1100w" sizes="(min-width: 900px) 330px, 68vw" width="1100" height="1556" alt="Informe de aprendizajes generado por el SAI" loading="lazy" decoding="async"><b>Informe de aprendizajes</b><span>El boletín que recibe la familia</span></a></li>
+  <li><a href="assets/img/sai/doc-civica-1100.webp" data-doc="Informe de Cívica"><img src="assets/img/sai/doc-civica-640.webp" srcset="assets/img/sai/doc-civica-640.webp 640w, assets/img/sai/doc-civica-1100.webp 1100w" sizes="(min-width: 900px) 330px, 68vw" width="1100" height="1556" alt="Informe de Cívica generado por el SAI" loading="lazy" decoding="async"><b>Informe de Cívica</b><span>Sus habilidades y la valoración</span></a></li>
+  <li><a href="assets/img/sai/doc-elemental-1100.webp" data-doc="Valoraciones de Elemental"><img src="assets/img/sai/doc-elemental-640.webp" srcset="assets/img/sai/doc-elemental-640.webp 640w, assets/img/sai/doc-elemental-1100.webp 1100w" sizes="(min-width: 900px) 330px, 68vw" width="1100" height="1556" alt="Valoraciones de Elemental generado por el SAI" loading="lazy" decoding="async"><b>Valoraciones de Elemental</b><span>Con letras y su equivalente</span></a></li>
+ </ul>
+</section>
+<dialog class="visor" aria-label="Documento"><form method="dialog"><button>Cerrar</button></form><img alt=""></dialog>
+<section class="sec" id="videos"><span id="video"></span><span id="tutoriales"></span>
+ <div class="wrap">
+  <div class="cabeza"><h2 class="titulo">Véalo paso a paso</h2><p class="bajada">Tutoriales grabados en el SAI de verdad, con voz y subtítulos.</p></div>
+  <div class="cine">
+   <div class="cine-p"><video controls playsinline preload="none" poster="assets/video/quinto-a-decimo.webp" width="1280" height="720" src="assets/video/quinto-a-decimo.mp4"></video><p class="cine-t"><b>Calificar de 5.º a 10.º</b><span>Insumos, proyecto, examen, mejora y refuerzo</span></p></div>
+   <ol class="cine-l">
+    <li><a href="assets/video/quinto-a-decimo.mp4" data-video="quinto-a-decimo" aria-current="true"><b>Calificar de 5.º a 10.º</b><span>Insumos, proyecto, examen, mejora y refuerzo</span><time>6:28</time></a></li>
+    <li><a href="assets/video/civica.mp4" data-video="civica"><b>Cívica y Acompañamiento</b><span>Por habilidades, toda la columna de una vez</span><time>4:24</time></a></li>
+    <li><a href="assets/video/preparatoria.mp4" data-video="preparatoria"><b>Preparatoria</b><span>Destrezas con su código oficial</span><time>6:17</time></a></li>
+    <li><a href="assets/video/alerta-temprana.mp4" data-video="alerta-temprana"><b>Alerta temprana</b><span>De la nota al documento para firmar</span><time>2:16</time></a></li>
+    <li><a href="assets/video/junta-de-curso.mp4" data-video="junta-de-curso"><b>Junta de Curso</b><span>El acta completa, paso a paso</span><time>4:04</time></a></li>
+    <li><a href="assets/video/portal-familias.mp4" data-video="portal-familias"><b>Portal de familias</b><span>Cómo llegan las notas a la casa</span><time>3:36</time></a></li>
+    <li><a href="assets/video/firma-electronica.mp4" data-video="firma-electronica"><b>Firma electrónica</b><span>Todos sus documentos, firmados</span><time>3:54</time></a></li>
+    <li><a href="assets/video/cierre-de-notas.mp4" data-video="cierre-de-notas"><b>Cierre de notas</b><span>Lo que aprobó la junta ya no cambia</span><time>3:53</time></a></li>
+   </ol>
   </div>
+  <p class="nota">También tiene guías escritas: <a href="descargar.html#instalar">instalar en Windows</a>, <a href="descargar.html">en Mac</a>, <a href="modulos.html#estudiantes">subir la lista de estudiantes</a> y <a href="modulos.html#sincronizar">conectar el celular</a>.</p>
+ </div>
 </section>
-
-<section class="sec" id="instituciones"><span id="autoridades"></span><span id="inspeccion"></span>
-  <div class="wrap">
-    <div class="cabeza">
-      <h2 class="titulo">Para instituciones</h2>
-      <p class="bajada">Lo que una autoridad necesita saber para evaluar el SAI en su colegio.</p>
-    </div>
-    <div class="inst">
-      <div>
-        <h3>Qué recibe la institución</h3>
-        <ul class="lista">
-          <li><b>Inspección:</b> asistencia de toda la institución, justificaciones, control del personal y una guía de convivencia con su base legal.</li>
-          <li><b>Vicerrectorado:</b> las notas que envía cada docente, sin recalcularlas, y el libro de avales.</li>
-          <li><b>Rectorado y Secretaría:</b> indicadores con lo que registran los docentes, actas y certificados.</li>
-          <li><b>DECE:</b> casos y protocolos en su propio módulo, separado del aula.</li>
-          <li><b>Un solo código</b> conecta a todos los docentes con sus autoridades.</li>
-        </ul>
-      </div>
-      <div class="inst-pasos">
-        <h3>Cómo empezar</h3>
-        <ol>
-          <li>Escríbanos con el número de docentes y los módulos de autoridad que necesita.</li>
-          <li>Le enviamos una propuesta para la institución.</li>
-          <li>Cada docente instala el SAI y se conecta con el código del colegio.</li>
-        </ol>
-        <a class="btn btn-negro" href="#" data-chat="Hola, escribo por una institución y quiero una propuesta del Sistema Académico SAI">Pedir propuesta para mi institución</a>
-      </div>
-    </div>
-
-    <div class="aliados" data-pendiente>
+<section class="sec sec-borde" id="instituciones"><span id="como-funciona"></span><span id="autoridades"></span><span id="inspeccion"></span>
+ <div class="wrap">
+  <div class="cabeza"><h2 class="titulo">Una nota, y todo el colegio al día</h2><p class="bajada">El docente la escribe una sola vez. Lo demás llega a quien lo necesita, cada uno en su módulo.</p></div>
+  <ol class="viaje">
+   <li><div><h3>El docente califica</h3><p>En su computadora o en el celular, con o sin internet. Al conectarse, sus notas y su asistencia salen hacia el tutor.</p></div></li>
+   <li class="con-img"><div><h3>El tutor recibe el curso completo</h3><p>Todas las asignaturas en una sola hoja, con los promedios hechos y en rojo lo que baja de 7. De ahí salen los boletines y el acta de la Junta.</p></div><img class="captura" src="assets/img/sai/sabana-1400.webp" srcset="assets/img/sai/sabana-800.webp 800w, assets/img/sai/sabana-1400.webp 1400w" sizes="(min-width: 900px) 620px, 92vw" width="1400" height="641" alt="El tutor ve las notas de todas las asignaturas del curso" loading="lazy" decoding="async"></li>
+   <li><div><h3>Las autoridades ven la institución</h3><p>Inspección lleva asistencia y convivencia; Vicerrectorado, las notas y los avales; Rectorado y Secretaría, indicadores, actas y certificados. El DECE trabaja en su propio módulo, aparte del aula.</p></div></li>
+   <li class="con-img"><div><h3>La familia lo ve en su teléfono</h3><p>El representante entra al portal o a la app SAI Familia y mira cada asignatura, cómo se formó la nota y qué falta entregar.</p></div><img class="captura" src="assets/img/sai/familia-1400.webp" srcset="assets/img/sai/familia-800.webp 800w, assets/img/sai/familia-1400.webp 1400w" sizes="(min-width: 900px) 620px, 92vw" width="1400" height="766" alt="Las calificaciones de una estudiante en el portal de familias" loading="lazy" decoding="async"></li>
+  </ol>
+  <div class="cole">
+   <div><h3>¿Es para todo su colegio?</h3><p>Díganos cuántos docentes son y qué autoridades lo van a usar. Le enviamos la propuesta, y cada docente se conecta con el código de la institución.</p></div>
+   <a class="btn btn-rojo" href="#" data-chat="Hola, escribo por una institución y quiero una propuesta del Sistema Académico SAI">Pedir una propuesta</a>
+  </div>
+  <div class="aliados" data-pendiente>
       <h3>Instituciones que trabajan con el SAI</h3>
       <ul>
         <li>Nombre o logo del colegio</li><li>Nombre o logo del colegio</li><li>Nombre o logo del colegio</li><li>Nombre o logo del colegio</li><li>Nombre o logo del colegio</li><li>Nombre o logo del colegio</li>
       </ul>
     </div>
-    <div class="recos" data-pendiente>
+    
+  <div class="recos" data-pendiente>
       <h3>Lo que dicen los docentes</h3>
       <div class="recos-grid">
         <figure><blockquote>Aquí va la recomendación real de un docente o autoridad, con su permiso.</blockquote><figcaption><b>Nombre</b><span>Cargo · Institución, ciudad</span></figcaption></figure>
@@ -168,28 +174,22 @@
         <figure><blockquote>Aquí va la recomendación real de un docente o autoridad, con su permiso.</blockquote><figcaption><b>Nombre</b><span>Cargo · Institución, ciudad</span></figcaption></figure>
       </div>
     </div>
-  </div>
+ </div>
 </section>
-
-<section class="sec" id="modulos"><span id="producto"></span>
-  <div class="wrap">
-    <div class="cabeza">
-      <h2 class="titulo">Módulos</h2>
-      <p class="bajada">Lo del aula viene en todos los planes; el celular, las familias, las autoridades y las planificaciones, según el plan (<a href="precios.html" style="color:var(--rojo-osc)">ver precios</a>). Aquí, lo principal; cada uno está explicado a detalle en su página.</p>
-    </div>
-    <div class="dos" style="margin-bottom:34px">
-      <div><img class="captura" src="assets/img/web/registro-notas-1100.webp" srcset="assets/img/web/registro-notas-640.webp 640w, assets/img/web/registro-notas-1100.webp 1100w" sizes="(min-width: 900px) 540px, 92vw" width="1100" height="688" alt="Registro de calificaciones por insumos en el SAI" loading="lazy" decoding="async"></div>
-      <div>
-        <h3 style="font-size:22px;font-weight:900;color:var(--claro);letter-spacing:-.02em">El aula, al día</h3>
-        <ul class="lista" style="margin-top:8px">
-          <li><b>Estudiantes:</b> suba la nómina en el archivo que tenga; el sistema arma el curso.</li>
-          <li><b>Asistencia:</b> el tablero le dice qué corresponde hacer según la normativa.</li>
-          <li><b>Calificaciones:</b> insumos, proyecto y examen, con los promedios hechos.</li>
-          <li><b>Boletines e informes:</b> en PDF, listos para imprimir o enviar.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="mods">
+<section class="sec sec-borde" id="complementos"><span id="conexion"></span>
+ <div class="wrap">
+  <div class="cabeza"><h2 class="titulo">Su trabajo se queda con usted</h2></div>
+  <div class="interno">
+   <div><h3>En su computadora</h3><p>Sus estudiantes y sus notas se guardan en su equipo. Si deja de pagar, nada se borra.</p></div>
+   <div><h3>También en el celular</h3><p>Se empareja una sola vez con un código QR y se pone al día por la WiFi. Pase lista en el aula y aparece en su computadora. Con Premium suma una segunda computadora.</p></div>
+   <div><h3>Con copia de respaldo</h3><p>Se guarda sola cada media hora y al cerrar. Actualizar el sistema no toca sus datos.</p></div>
+  </div>
+ </div>
+</section>
+<section class="sec sec-borde" id="modulos">
+ <div class="wrap">
+  <div class="cabeza"><h2 class="titulo">Y mucho más que notas</h2><p class="bajada">Lo del aula viene en todos los planes. El resto depende del plan o se suma por separado.</p></div>
+  <div class="mods">
       <a class="tarjeta" href="modulos.html#planificador"><h3>Planificador</h3><p>PUD, PCA, clase diaria y micro-curricular en tres pasos. Elija la destreza y se llenan los indicadores.</p><span class="mas">Ver a detalle &rarr;</span></a>
       <a class="tarjeta" href="modulos.html#tutor"><h3>Tutor de Curso</h3><p>Las notas y la asistencia de los docentes de su curso le llegan solas, actividad por actividad.</p><span class="mas">Ver a detalle &rarr;</span></a>
       <a class="tarjeta" href="modulos.html#eneis"><h3>ENEIS</h3><p>El plan del año se arma solo, con las 54 fichas oficiales por destreza y los informes en su formato.</p><span class="mas">Ver a detalle &rarr;</span></a>
@@ -197,40 +197,10 @@
       <a class="tarjeta" href="modulos.html#vicerrectorado"><h3>Vicerrectorado, Rectorado y Secretaría</h3><p>Las notas de todos los docentes, el libro de avales, los indicadores y las actas.</p><span class="mas">Ver a detalle &rarr;</span></a>
       <a class="tarjeta" href="modulos.html#respaldo"><h3>Respaldo</h3><p>Guarda todos los módulos, cada media hora y al cerrar. Restaurar suma; no pisa lo que ya tiene.</p><span class="mas">Ver a detalle &rarr;</span></a>
     </div>
-    <p style="margin-top:24px"><a class="btn btn-negro" href="modulos.html">Ver todos los módulos a detalle</a></p>
-  </div>
+    
+  <p style="margin-top:24px"><a class="btn btn-borde-claro" href="modulos.html">Ver todos los módulos</a></p>
+ </div>
 </section>
-
-<section class="sec sec-negra" id="complementos"><span id="conexion"></span>
-  <div class="wrap">
-    <div class="cabeza">
-      <h2 class="titulo">Celular, otra computadora y familias</h2>
-      <p class="bajada">El celular y la segunda computadora se conectan con la suya por la WiFi, de un equipo al otro. Si no están en la misma red, la conexión sigue cifrada por internet.</p>
-    </div>
-    <div class="red" role="img" aria-label="El celular y una segunda computadora se conectan con su computadora principal por la red WiFi.">
-      <div class="red-nodo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><b>Celular</b><span>Android o iPhone &middot; en el aula</span><i>Incluido en Pro y Premium</i></div>
-      <div class="red-lazo"><span>QR &middot; misma WiFi</span></div>
-      <div class="red-nodo centro-n"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="1.6"/><path d="M2 19.5h20"/></svg><b>Su computadora</b><span>Windows o Mac</span><i>Incluida en todos los planes</i></div>
-      <div class="red-lazo"><span>Código &middot; misma WiFi</span></div>
-      <div class="red-nodo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="1.6"/><path d="M9 20.5h6M12 16v4.5"/></svg><b>Otra computadora</b><span>La de la casa o la del colegio</span><i>Incluida en Premium</i></div>
-    </div>
-    <div class="g g3"><div class="tarjeta">
-          <span class="etiqueta clara">Pro y Premium</span>
-          <h3>Celular</h3>
-          <p>Instala el SAI en su teléfono Android o en su iPhone y lo empareja <b>una sola vez</b> con el código QR que muestra su computadora. Desde ahí se sincronizan solos cuando están en la misma WiFi: pasa lista en el aula y aparece en su computadora.</p>
-        </div><div class="tarjeta">
-          <span class="etiqueta clara">Premium</span>
-          <h3>Otra computadora</h3>
-          <p>El escritorio del colegio y la laptop de la casa comparten el mismo trabajo. Se emparejan una vez copiando un código y después se mantienen al día solas, aunque el router cambie de dirección.</p>
-        </div><div class="tarjeta">
-          <span class="etiqueta clara">Pro y Premium</span>
-          <h3>Familias</h3>
-          <p>Usted publica notas y asistencia desde el SAI. El representante las ve en el portal web o en la app <b>SAI Familia</b>, con una pantalla «Hoy» que le dice qué hay que recuperar y avisos de notas y faltas.</p>
-        </div></div>
-    <p style="margin-top:26px"><a class="btn btn-blanco" href="precios.html">Ver los planes</a></p>
-  </div>
-</section>
-
 <section class="sec sec-borde pr-en-portada" id="precio"><span id="que-compra"></span>
   <div class="pr-wrap">
     <div class="cabeza centro">
@@ -264,7 +234,7 @@
       </article>
 
       <article class="pr-plan pr-destacado">
-        <span class="pr-cinta">El más elegido</span>
+        <span class="pr-cinta">Recomendado</span>
         <header>
           <h2>Pro</h2>
           <p class="pr-para">Su trabajo también en el celular</p>
@@ -313,6 +283,23 @@
   </div>
 </section>
 
+<section class="sec" id="descargar"><span id="descargas"></span>
+  <div class="wrap">
+    <div class="cabeza">
+      <h2 class="titulo">Descargar</h2>
+      <p class="bajada">Versión 5.65.3. La descarga es gratuita; el sistema se activa con su licencia.</p>
+    </div>
+    <div class="g g2 bajadas">
+      <a class="bajar" data-so="win" href="https://github.com/fabiancacuango1-dev/fismatt-store/releases/download/v5.65.3/SistemaAcademico-v5.65.3-Windows-Setup.exe"><span class="so">WIN</span><span><b>Windows</b><small>Windows 10 y 11 &middot; v5.65.3 &middot; 55 MB</small></span><span class="fl" aria-hidden="true">&darr;</span></a>
+      <a class="bajar" data-so="mac" href="https://github.com/fabiancacuango1-dev/fismatt-store/releases/download/v5.65.3/SistemaAcademico-v5.65.3-macOS.dmg"><span class="so">MAC</span><span><b>Mac</b><small>Chip Apple &middot; macOS 12+ &middot; v5.65.3 &middot; 39 MB</small></span><span class="fl" aria-hidden="true">&darr;</span></a>
+      <a class="bajar" data-so="android" href="https://play.google.com/store/apps/details?id=com.fismatt.sistemaacademico" target="_blank" rel="noopener"><span class="so">PLAY</span><span><b>Android</b><small>Planes Pro y Premium &middot; v5.65.2 &middot; Google Play</small></span><span class="fl" aria-hidden="true">&rarr;</span></a>
+      <a class="bajar" data-so="ios" href="https://sai.fis-matt.com" target="_blank" rel="noopener"><span class="so">iOS</span><span><b>iPhone y iPad</b><small>Ábralo en Safari &middot; Pro y Premium &middot; sai.fis-matt.com</small></span><span class="fl" aria-hidden="true">&rarr;</span></a>
+    </div>
+    <p class="nota">¿Un colega no puede abrir esta página? Envíele la de respaldo: <a href="https://fismatt-sai.web.app" style="color:var(--rojo-osc);font-weight:700">fismatt-sai.web.app</a>.</p>
+  <p class="nota">¿Ya lo tiene instalado? Se actualiza cuando usted quiera, desde <b>Respaldo &rarr; Buscar actualizaciones</b>. El sistema no interrumpe para avisar. <a href="descargar.html" style="color:var(--rojo);font-weight:700">Instalación paso a paso &rarr;</a></p>
+  </div>
+</section>
+
 <section class="sec" id="como-comprar">
   <div class="wrap">
     <div class="cabeza">
@@ -334,6 +321,22 @@
   </div>
 </section>
 
+<section class="sec sec-suave sec-borde" id="faq">
+  <div class="wrap angosto">
+    <div class="cabeza centro"><h2 class="titulo">Preguntas frecuentes</h2></div>
+    <div class="faq">
+      <details><summary>¿Qué incluye cada plan?</summary><p><b>Básico</b> ($20 al año o $3 al mes): el SAI en una computadora con Windows o Mac —estudiantes, asistencia, calificaciones, informes, boletines y actas—. <b>Pro</b> ($35 al año o $5 al mes): además el celular (Android o iPhone), SAI Familia para los representantes y un módulo de autoridad a elegir. <b>Premium</b> ($50 al año o $7 al mes): además una segunda computadora, Planificaciones y la extensión SAI Notas.</p></details>
+      <details><summary>¿Puedo comprar solo un módulo?</summary><p>Sí. Inspección, Vicerrectorado, Rectorado, Secretaría, DECE, Planificaciones y SAI Familia se suman a cualquier plan por $15 al año cada uno, sin cambiar de plan.</p></details>
+      <details><summary>¿Funciona sin internet?</summary><p>Sí. El trabajo diario no necesita conexión, y el celular y la segunda computadora se conectan por su WiFi sin salir a internet. Solo hacen falta datos para activar la licencia, publicar a las familias y buscar una actualización.</p></details>
+      <details><summary>¿Cómo pago y cómo recibo mi licencia?</summary><p>Arme su cotización en la tienda y envíe el pedido por el chat de la página. Le respondemos con los datos para pagar por transferencia, depósito o efectivo, tarjeta o PayPal. Con el comprobante recibe su clave y la guía de instalación.</p></details>
+      <details><summary>¿Se actualiza solo? ¿Me va a interrumpir?</summary><p>No. El sistema nunca se actualiza por su cuenta ni muestra avisos mientras trabaja. Cuando usted quiera, entra a Respaldo &rarr; Buscar actualizaciones.</p></details>
+      <details><summary>¿Pierdo mis datos al actualizar?</summary><p>No. La actualización no toca su carpeta de datos, y el sistema guarda una copia de respaldo cada media hora y al cerrar.</p></details>
+      <details><summary>¿Y para toda una institución?</summary><p>Preparamos una propuesta según el número de docentes, con los módulos de las autoridades. Escríbanos por el chat.</p></details>
+      <details><summary>Mi Mac dice que la aplicación «está dañada»</summary><p>No está dañada: macOS bloquea las aplicaciones que no pasan por la tienda de Apple.</p><ol><li>Abra el .dmg y arrastre la aplicación a Aplicaciones.</li><li>Abra Terminal y ejecute: <code>xattr -cr /Applications/sistema_institucional.app</code></li><li>Vuelva a abrirla desde Aplicaciones.</li></ol></details>
+    </div>
+  </div>
+</section>
+
 <section class="novedades" id="novedades" aria-labelledby="nov-t">
   <div class="wrap nov-grid">
     <div>
@@ -351,114 +354,7 @@
         <li>Acta de la Junta con los promedios de la sábana general; en un empate, los estudiantes comparten el puesto</li>
         <li>Al recibir el curso de un colega ya no cambia su nombre, firmas ni membrete</li>
       </ul>
-      <details class="nov-mas"><summary>Lo que llegó en las versiones anteriores (74)</summary><ul class="nov-lista nov-lista-vieja">
-        <li>Aviso de los aportes que faltan para el mínimo del trimestre</li>
-        <li>Columnas de mejora y supletorio en la vista del año, con los topes de la norma</li>
-        <li>Todas las asignaturas en la misma hoja: Elemental con letras, Inicial, Cívica, OVP y optativas</li>
-        <li>Junta de Curso editable y cierre de notas por fechas que fija la autoridad</li>
-        <li>Inicial 1, Inicial 2 y Preparatoria con las destrezas oficiales del currículo, por ámbito</li>
-        <li>Califique una destreza, una fila o todo el curso de una vez, con Deshacer</li>
-        <li>Boletín de Inicial y Preparatoria en una sola hoja por niño, y resumen del curso en una hoja</li>
-        <li>Excel listo para subir a Académico: Inicial, Preparatoria, OVP, Cívica, Animación a la lectura y optativas</li>
-        <li>Informe anual de OVP y Cívica sin palabras partidas: S, F, O y N con su leyenda</li>
-        <li>Las notas de Orientación Vocacional llegan al tutor con su literal</li>
-        <li>El iPhone sincroniza con el SAI abierto en cualquier pantalla</li>
-        <li>Planes Básico, Pro y Premium: su plan y su fecha se ven en Configuración; su licencia de antes sigue igual</li>
-        <li>Seguimiento del estudiante: asistencia, notas, casos abiertos, familia y documentos en un solo lugar</li>
-        <li>Una sola citación y una sola acta de compromiso, con el motivo; cada documento queda guardado con su fecha</li>
-        <li>«¿Qué hago si…?»: quién hace qué, en cuántos días y qué documento sale</li>
-        <li>Protocolos que la institución ajusta y reparte a sus docentes</li>
-        <li>Informe trimestral de Inicial y Preparatoria con las valoraciones de ámbitos</li>
-        <li>El celular Android sincroniza por Internet si la red del colegio no responde</li>
-        <li>iPhone: la sincronización ya no se corta con muchos datos</li>
-        <li>Atienda al representante en un solo lugar, con la asistencia y las notas de todas sus asignaturas juntas</li>
-        <li>Protocolos de inasistencia y académico que se llenan solos y usted corrige</li>
-        <li>Los porcentajes de proyecto y examen por curso, por nivel o para todos</li>
-        <li>Clic derecho en una nota muestra los estímulos del estudiante</li>
-        <li>Las derivaciones llegan solas a Inspección y la respuesta vuelve al docente</li>
-        <li>La Junta de Curso abre en el trimestre que acaba de cerrar</li>
-        <li>Conexión con el colegio más firme aunque la red no encuentre el servidor</li>
-        <li>Compartir cualquier documento desde arriba</li>
-        <li>La docente de grado toma una sola lista al día</li>
-        <li>Animación a la lectura y las optativas muestran el promedio en letra y su número («A- · 9,00»), como el Excel del colegio</li>
-        <li>Horario B: las mismas clases con horas más cortas solo entre dos fechas, ideal para semanas de repaso</li>
-        <li>El tutor ingresa a mano o por plantilla Excel las notas de los docentes que no usan el sistema</li>
-        <li>Sábana con promedios parciales marcados, nombres completos y Excel</li>
-        <li>Aviso antes de los boletines si falta alguna asignatura</li>
-        <li>IPhone y iPad sincronizan desde el ícono con cifrado de punta a punta</li>
-        <li>La misma nota en todo el sistema (hoja, sábana, boletín, Junta, Secretaría y Rectorado), truncada a dos decimales</li>
-        <li>A mitad de año los promedios ya no se dividen para tres</li>
-        <li>Protocolo de seguimiento en el orden exacto del Art. 10 con botón «Avisar al DECE»</li>
-        <li>Porcentaje de asistencia exacto en pantalla, PDF y Excel</li>
-        <li>Los estudiantes del año anterior pasan solos a su curso nuevo</li>
-        <li>«Primeros pasos» en Inicio para empezar en minutos</li>
-        <li>Menús sin opciones repetidas</li>
-        <li>El informe del trimestre sale en segundos aunque el logo sea una foto grande</li>
-        <li>Protocolo de seguimiento académico paso a paso según el Art. 10 del Acuerdo, con todos sus documentos ya llenos y editables</li>
-        <li>Estrategias DUA por los tres principios y oficios de evaluación psicopedagógica para varios estudiantes a la vez, con borrador del PIAE</li>
-        <li>Informe del trimestre completo con sus 8 secciones</li>
-        <li>Teclado de notas pequeño con los decimales a un toque</li>
-        <li>Escriba la cédula y salen los nombres completos</li>
-        <li>Con el código AMIE se llenan los datos de la institución</li>
-        <li>Nómina oficial del colegio: retiros y nombres corregidos llegan solos a los docentes</li>
-        <li>Cívica en el boletín y concentrado igual a la hoja</li>
-        <li>Los promedios se calculan solo con las actividades que usted ve en la hoja, y al tocar «Prom.» ve la cuenta exacta</li>
-        <li>El tutor recibe la misma nota que el docente ve en su hoja</li>
-        <li>Proyectos Escolares y Cívica con su escala, sin bajar el promedio</li>
-        <li>Boletines sin estudiantes repetidos</li>
-        <li>Calificar comportamiento de todo el curso</li>
-        <li>Clic derecho en cada casilla</li>
-        <li>Indicador de estudiantes con NEE</li>
-        <li>Docentes de grado toman la asistencia una sola vez al día, sin asignatura</li>
-        <li>Inspección asigna tutores aunque el colegio no tenga horario</li>
-        <li>Proyectos Escolares ya no baja el promedio del cuadro del tutor</li>
-        <li>Los puestos de Rectorado, Inspección, Vicerrectorado y Secretaría salen solo de la licencia, con botón «Quitar roles»</li>
-        <li>El docente ya puede poner un cero real, distinto de «no presentó» y de la falta de ese día</li>
-        <li>Rectores, vicerrectores, inspectores y secretarios administran la conexión del colegio sin chocar entre ellos</li>
-        <li>Restaurar un respaldo JSON aunque traiga estudiantes sin curso</li>
-        <li>Informe de calificaciones en una sola hoja hasta 35 estudiantes</li>
-        <li>Pasa las notas desde Excel de una vez con una plantilla lista</li>
-        <li>Peso de cada bloque dentro del 70 % de insumos</li>
-        <li>Informes editables antes de imprimir</li>
-        <li>SAI en iPhone y iPad, sin computadora o sincronizado con ella</li>
-        <li>Nota del trimestre siempre 70 % insumos + 15 % proyecto + 15 % examen, con el aporte de cada parte a la vista</li>
-        <li>Informes, fichas y supletorio con la misma nota que la hoja</li>
-        <li>Exámenes por rango de fechas</li>
-        <li>Informe del trimestre con las causas de cada estudiante</li>
-        <li>Chat de ayuda y compras dentro del SAI</li>
-      </ul></details>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="descargar"><span id="descargas"></span>
-  <div class="wrap">
-    <div class="cabeza">
-      <h2 class="titulo">Descargar</h2>
-      <p class="bajada">Versión 5.65.3. La descarga es gratuita; el sistema se activa con su licencia.</p>
-    </div>
-    <div class="g g3">
-      <a class="bajar" href="https://github.com/fabiancacuango1-dev/fismatt-store/releases/download/v5.65.3/SistemaAcademico-v5.65.3-Windows-Setup.exe"><span class="so">WIN</span><span><b>Windows</b><small>Windows 10 y 11 &middot; v5.65.3 &middot; 55 MB</small></span><span class="fl" aria-hidden="true">&darr;</span></a>
-      <a class="bajar" href="https://github.com/fabiancacuango1-dev/fismatt-store/releases/download/v5.65.3/SistemaAcademico-v5.65.3-macOS.dmg"><span class="so">MAC</span><span><b>Mac</b><small>Chip Apple &middot; macOS 12+ &middot; v5.65.3 &middot; 39 MB</small></span><span class="fl" aria-hidden="true">&darr;</span></a>
-      <a class="bajar" href="https://play.google.com/store/apps/details?id=com.fismatt.sistemaacademico" target="_blank" rel="noopener"><span class="so">PLAY</span><span><b>Android</b><small>Planes Pro y Premium &middot; v5.65.2 &middot; Google Play</small></span><span class="fl" aria-hidden="true">&rarr;</span></a>
-      <a class="bajar" href="https://sai.fis-matt.com" target="_blank" rel="noopener"><span class="so">iOS</span><span><b>iPhone y iPad</b><small>Ábralo en Safari &middot; Pro y Premium &middot; sai.fis-matt.com</small></span><span class="fl" aria-hidden="true">&rarr;</span></a>
-    </div>
-    <p class="nota">¿Ya lo tiene instalado? Se actualiza cuando usted quiera, desde <b>Respaldo &rarr; Buscar actualizaciones</b>. El sistema no interrumpe para avisar. <a href="descargar.html" style="color:var(--rojo);font-weight:700">Instalación paso a paso &rarr;</a></p>
-  </div>
-</section>
-
-<section class="sec sec-suave sec-borde" id="faq">
-  <div class="wrap angosto">
-    <div class="cabeza centro"><h2 class="titulo">Preguntas frecuentes</h2></div>
-    <div class="faq">
-      <details><summary>¿Qué incluye cada plan?</summary><p><b>Básico</b> ($20 al año o $3 al mes): el SAI en una computadora con Windows o Mac —estudiantes, asistencia, calificaciones, informes, boletines y actas—. <b>Pro</b> ($35 al año o $5 al mes): además el celular (Android o iPhone), SAI Familia para los representantes y un módulo de autoridad a elegir. <b>Premium</b> ($50 al año o $7 al mes): además una segunda computadora, Planificaciones y la extensión SAI Notas.</p></details>
-      <details><summary>¿Puedo comprar solo un módulo?</summary><p>Sí. Inspección, Vicerrectorado, Rectorado, Secretaría, DECE, Planificaciones y SAI Familia se suman a cualquier plan por $15 al año cada uno, sin cambiar de plan.</p></details>
-      <details><summary>¿Funciona sin internet?</summary><p>Sí. El trabajo diario no necesita conexión, y el celular y la segunda computadora se conectan por su WiFi sin salir a internet. Solo hacen falta datos para activar la licencia, publicar a las familias y buscar una actualización.</p></details>
-      <details><summary>¿Cómo pago y cómo recibo mi licencia?</summary><p>Arme su cotización en la tienda y envíe el pedido por el chat de la página. Le respondemos con los datos para pagar por transferencia, depósito o efectivo, tarjeta o PayPal. Con el comprobante recibe su clave y la guía de instalación.</p></details>
-      <details><summary>¿Se actualiza solo? ¿Me va a interrumpir?</summary><p>No. El sistema nunca se actualiza por su cuenta ni muestra avisos mientras trabaja. Cuando usted quiera, entra a Respaldo &rarr; Buscar actualizaciones.</p></details>
-      <details><summary>¿Pierdo mis datos al actualizar?</summary><p>No. La actualización no toca su carpeta de datos, y el sistema guarda una copia de respaldo cada media hora y al cerrar.</p></details>
-      <details><summary>¿Y para toda una institución?</summary><p>Preparamos una propuesta según el número de docentes, con los módulos de las autoridades. Escríbanos por el chat.</p></details>
-      <details><summary>Mi Mac dice que la aplicación «está dañada»</summary><p>No está dañada: macOS bloquea las aplicaciones que no pasan por la tienda de Apple.</p><ol><li>Abra el .dmg y arrastre la aplicación a Aplicaciones.</li><li>Abra Terminal y ejecute: <code>xattr -cr /Applications/sistema_institucional.app</code></li><li>Vuelva a abrirla desde Aplicaciones.</li></ol></details>
+      <p style="margin-top:18px"><a class="nov-enlace" href="novedades.html">Ver las novedades anteriores</a></p>
     </div>
   </div>
 </section>
@@ -520,9 +416,11 @@
     <div class="fin"><span>&copy; 2026 FISMATT SYSTEMS &middot; Proyecto independiente, sin afiliación al Ministerio de Educación.</span><span>Hecho en Ecuador</span></div>
   </div>
 </footer>
-<script src="js/sai.js?v=20261208a" defer></script>
-<script src="js/precios.js?v=20261208a" defer></script>
+<script src="js/sai.js?v=20261222a" defer></script>
+<script src="js/precios.js?v=20261222a" defer></script>
 <!-- Chat de Fismatt (asistente de ventas y soporte) -->
 <script src="https://agente-whatsapp.fabiancacuango1.workers.dev/widget.js" data-producto="sai" defer></script>
+<script src="js/demo.js?v=20261222a" defer></script>
+<script src="js/vivo.js?v=20261222a" defer></script>
 </body>
 </html>
