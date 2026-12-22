@@ -1,0 +1,114 @@
+/* FISMATT · SAI — simulaciones de la portada (ver js/simula.js). Colores sólidos. */
+.demo { overflow: clip; overflow-clip-margin: 12px; }
+.dm-menu { z-index: 5; }
+.cursor { position: absolute; left: 0; top: 0; z-index: 8; width: 30px; height: 30px; margin: -3px 0 0 -6px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.cursor path { fill: #16181f; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.onda { position: absolute; z-index: 7; width: 44px; height: 44px; margin: -22px; border-radius: 50%; border: 3px solid var(--rojo); pointer-events: none; animation: onda .5s ease-out forwards; }
+@keyframes onda { from { transform: scale(.2); } to { transform: scale(1.1); opacity: 0; } }
+.dm-celda.escribe { outline: 3px solid var(--sai); outline-offset: 1px; }
+.dm-pista { min-height: 66px; }
+.sola .dm-pista { font-weight: 600; color: var(--tinta-b); font-size: 15px; }
+.dm-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 16px; }
+.dm-pie .dm-nota { margin: 0; }
+.sim-boton { min-width: 178px; background: none; border: 1.5px solid #52525b; color: var(--claro); border-radius: 9px; font-weight: 700; font-size: 14px; padding: 9px 15px; }
+.sim-boton:hover { border-color: var(--claro); }
+
+/* El informe sale de la impresora y se firma. */
+.dm-mesa { overflow: hidden; border-radius: 0 0 16px 16px; }
+.pp-firmas span { position: relative; }
+.pp-firma { position: absolute; left: 50%; bottom: 14px; width: 104px; height: 36px; margin-left: -52px; overflow: visible; }
+.pp-firma path { fill: none; stroke: #1d3fa8; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pp-firma.si path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .pp-firma.si path { transition: stroke-dashoffset .9s .75s ease-in-out; }
+    .dm-papel.sale { animation: imprime .85s cubic-bezier(.2,.75,.25,1); }
+    @keyframes imprime { 0% { transform: translateY(104%); } 55% { transform: translateY(20%); } 68% { transform: translateY(20%); } 100% { transform: none; } }
+}
+@media (min-width: 960px) { .dm-mesa { border-radius: 0 16px 16px 0; } }
+@media (max-width: 959px) {
+    .dm-mesa { min-height: 540px; }
+}
+@media (max-width: 620px) {
+    /* En el celular el informe queda más abajo: la simulación lo levanta un momento. */
+    .asoma .dm-mesa { overflow: visible; } .asoma .dm-papel { position: relative; z-index: 6; translate: 0 -590px; box-shadow: 0 -14px 40px -8px rgba(20,22,40,.55); }
+}
+@media (max-width: 959px) and (prefers-reduced-motion: no-preference) { .dm-papel { transition: translate .6s cubic-bezier(.2,.75,.25,1); } }
+@media (max-width: 620px) { .dm-pista { min-height: 124px; } .dm-marco { min-height: 330px; } }
+
+/* La ficha que viaja. */
+.sim-ficha { position: absolute; left: 0; top: 0; z-index: 9; opacity: 0; pointer-events: none; background: var(--rojo); color: #fff; font: 700 16px var(--titular); padding: 6px 12px; border-radius: 8px; box-shadow: 0 8px 18px -6px rgba(20,22,40,.6); white-space: nowrap; }
+.sim-ficha.bien { background: #12734a; } .sim-ficha.media { background: #8a5400; } .sim-ficha.baja { background: #b91c1c; }
+
+/* El viaje de una nota. */
+.sim { display: grid; gap: 22px; }
+.sim-pasos li + li { margin-top: 4px; }
+.sim-pasos button { width: 100%; text-align: left; background: none; border: 0; border-left: 3px solid var(--linea); padding: 13px 18px; color: var(--gris); font-size: 15px; line-height: 1.5; }
+.sim-pasos b { display: block; font: 700 18.5px/1.3 var(--titular); color: var(--texto); }
+.sim-pasos span { display: block; margin-top: 5px; }
+.sim-pasos button:hover b { color: #fff; }
+.viva .sim-pasos [aria-current] { border-left-color: var(--rojo); color: #d4d4d8; } .viva .sim-pasos [aria-current] b { color: #fff; }
+.sim-mesa { position: relative; background: #e6e8ef; border-radius: 16px; padding: 18px; display: grid; gap: 16px; color: var(--tinta-b); min-width: 0; }
+.sim-panel { background: #fff; border-radius: 11px; overflow: hidden; border: 2px solid #fff; min-width: 0; font-size: 14px; }
+.sp-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #101a33; color: #fff; padding: 9px 13px; }
+.sp-cab b { font: 700 14.5px var(--titular); } .sp-cab i { font-style: normal; font-size: 12.5px; font-weight: 600; color: #cfd5e6; }
+.sp-cab .sp-red { background: #7a4a00; color: #fff; border-radius: 6px; padding: 2px 8px; } .sp-cab .sp-red.si { background: #12734a; }
+.sp-cuerpo { padding: 12px 13px 14px; }
+.sp-tit { font-weight: 700; margin-bottom: 6px; }
+.sp-fila { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--raya); padding: 7px 6px; font-variant-numeric: tabular-nums; }
+.sp-fila span { flex: 1; } .sp-fila em { font-style: normal; width: 54px; height: 28px; line-height: 28px; text-align: center; border-radius: 6px; background: #eef0f5; }
+.sp-fila em.vacio { background: #fff; box-shadow: inset 0 0 0 2px var(--sai); }
+.sp-fila strong { width: 46px; text-align: right; font: 700 15.5px var(--titular); }
+.sp-fila strong.baja, .sp-sabana .baja { color: #b91c1c; }
+.sim-panel .yo { background: var(--sai-suave); }
+.sp-pie { margin-top: 9px; font-size: 13px; font-weight: 600; color: var(--gris-b); }
+.sp-sabana { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+.sp-sabana th { font-size: 12px; font-weight: 700; color: #454a59; padding: 5px 0; } .sp-sabana th:first-child { width: 27%; text-align: left; padding-left: 5px; }
+.sp-sabana td { text-align: center; padding: 8px 0; } .sp-sabana tbody tr { border-top: 1px solid var(--raya); }
+.sp-sabana .mat { font-weight: 700; } .sp-sabana .pro { font-weight: 700; color: var(--sai); }
+.sp-boton { margin-top: 10px; text-align: center; background: var(--sai); color: #fff; font-weight: 700; font-size: 13.5px; border-radius: 8px; padding: 8px; }
+.sp-boton.si { background: #12734a; } .sp-boton.hunde { transform: scale(.95); }
+.sp-barras div { display: grid; grid-template-columns: 82px 1fr 40px; align-items: center; gap: 9px; padding: 6px 0; font-size: 13.5px; }
+.sp-barras i { height: 17px; background: #eceef4; border-radius: 4px; overflow: hidden; } .sp-barras u { display: block; height: 100%; width: var(--v); background: var(--sai); }
+.sp-barras b { text-align: right; font-variant-numeric: tabular-nums; }
+.sp-barras .sin u { width: 0; } .sp-barras .sin b { visibility: hidden; }
+.sp-detalle { margin-top: 8px; background: #eef3f0; border-radius: 8px; padding: 8px 11px; font-size: 13px; visibility: hidden; }
+.sp-detalle.si { visibility: visible; } .sp-detalle p { font-weight: 700; } .sp-detalle div { display: flex; justify-content: space-between; }
+.sim-ctrl { display: flex; align-items: center; gap: 14px; color: var(--gris); font-size: 13.5px; } .sim-ctrl .sim-boton { min-width: 156px; }
+@media (prefers-reduced-motion: no-preference) {
+    .sim-panel { transition: border-color .3s, box-shadow .3s; } .sp-barras u { transition: width .9s cubic-bezier(.2,.75,.25,1); } .sp-boton { transition: transform .12s, background .25s; }
+    .sp-detalle.si { animation: abre .45s cubic-bezier(.2,.75,.25,1); } @keyframes abre { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+}
+.viva .sim-panel.activo { border-color: var(--rojo); box-shadow: 0 14px 30px -14px rgba(20,22,40,.5); }
+@media (min-width: 620px) { .sim-mesa { grid-template-columns: 1fr 1fr; align-items: stretch; padding: 24px; gap: 24px; } }
+@media (min-width: 1000px) { .sim { grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); gap: 22px 40px; align-items: center; } .sim-ctrl { grid-column: 2; } }
+@media (max-width: 619px) {
+    /* En el celular se ve una pantalla a la vez; la ficha lleva de una a otra. */
+    .sim-mesa { order: -1; } .sim-ctrl { order: 0; }
+    .viva .sim-mesa { display: block; height: 326px; } .viva .sim-panel { position: absolute; inset: 18px; visibility: hidden; } .viva .sim-panel.activo { visibility: visible; }
+}
+.reales { margin-top: 64px; } .reales h3 { font-size: 21px; color: var(--claro); margin-bottom: 18px; }
+.reales > div { display: grid; gap: 26px; } .reales figure { margin: 0; } .reales figcaption { margin-top: 10px; color: var(--gris); font-size: 14.5px; }
+@media (min-width: 900px) { .reales > div { grid-template-columns: minmax(0, 146fr) minmax(0, 122fr); align-items: start; } }
+
+/* Asistencia: celular y computadora. */
+.lista-sim { position: relative; display: grid; gap: 18px; background: #e6e8ef; border-radius: 16px; padding: 22px 18px; color: var(--tinta-b); }
+.ls-cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #101a33; color: #fff; padding: 11px 15px; font-size: 13.5px; } .ls-cab b { font: 700 15.5px var(--titular); }
+.ls-tel { background: #fff; border: 7px solid #16181f; border-radius: 26px; overflow: hidden; width: 100%; max-width: 300px; margin: 0 auto; }
+.ls-tel li + li { border-top: 1px solid var(--raya); }
+.ls-tel button { width: 100%; min-height: 50px; display: flex; justify-content: space-between; align-items: center; background: none; border: 0; padding: 8px 13px; color: var(--tinta-b); font-size: 14.5px; font-weight: 600; }
+.ls-tel button:hover { background: #f4f5f9; } .ls-tel button:focus-visible, .ls-wifi:focus-visible { outline: 3px solid var(--sai); outline-offset: -3px; }
+.lista-sim em { display: inline-block; min-width: 86px; text-align: center; font-style: normal; font-size: 13px; font-weight: 700; padding: 5px 8px; border-radius: 6px; background: #eceef4; color: #545968; }
+.lista-sim em.bien { background: #dff2e8; color: #10603c; } .lista-sim em.media { background: #fdf0d3; color: #7a4a00; } .lista-sim em.baja { background: #fde5e5; color: #a81919; }
+.ls-tel .espera em { box-shadow: 0 0 0 2px #b36b00; }
+.ls-medio { text-align: center; align-self: center; }
+.ls-wifi { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 2px solid #12734a; color: #10603c; border-radius: 10px; padding: 11px 15px; font-weight: 700; font-size: 14.5px; }
+.ls-wifi i { position: relative; width: 36px; height: 20px; border-radius: 10px; background: #12734a; } .ls-wifi i::after { content: ""; position: absolute; top: 3px; left: 19px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .18s; }
+.sin-red .ls-wifi { border-color: #b36b00; color: #7a4a00; } .sin-red .ls-wifi i { background: #b36b00; } .sin-red .ls-wifi i::after { left: 3px; }
+.ls-cola { margin-top: 10px; font-size: 14px; font-weight: 600; color: #454a59; }
+.ls-pc { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #c9cddb; align-self: center; }
+.ls-pc table { width: 100%; border-collapse: collapse; font-size: 14.5px; } .ls-pc th { text-align: left; padding: 9px 15px; font-weight: 600; } .ls-pc td, .ls-pc thead th:last-child { text-align: center; padding: 8px 12px; width: 130px; }
+.ls-pc thead { background: #f4f5f9; font-size: 13px; color: #454a59; } .ls-pc tbody tr { border-top: 1px solid var(--raya); }
+@media (min-width: 900px) { .lista-sim { grid-template-columns: 300px 1fr minmax(0, 460px); padding: 38px 40px; gap: 26px; } }
+@media (max-width: 899px) { .ls-pc { width: 100%; } }
+.lista-sim:not(.viva) { display: none; }
+#complementos .lista-sim + .interno { margin-top: 44px; }

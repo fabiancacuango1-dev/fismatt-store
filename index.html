@@ -20,7 +20,8 @@
 <script>if(/[?&]muestra\b/.test(location.search))document.documentElement.classList.add("muestra")</script>
 <link rel="stylesheet" href="css/portada.css?v=20261222a">
 <link rel="stylesheet" href="css/precios.css?v=20261222a">
-<link rel="stylesheet" href="css/vivo.css?v=20261222a">
+<link rel="stylesheet" href="css/vivo.css?v=20261222d">
+<link rel="stylesheet" href="css/simula.css?v=20261222d">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -87,13 +88,14 @@
      <dl class="pp-filas"></dl>
      <p class="pp-total"><span class="pp-rot">Nota del trimestre</span><b class="pp-nota"></b></p>
      <p class="pp-texto"></p>
-     <p class="pp-firmas"><span>Docente</span><span>Representante</span></p>
+     <p class="pp-firmas"><span><svg class="pp-firma" viewBox="0 0 120 40" aria-hidden="true"><path pathLength="1" d="M8 29C18 6 27 4 24 18S15 37 22 31 36 14 40 17 34 30 41 28 50 15 54 18 49 29 57 27 66 9 71 7 62 31 70 29 82 17 86 20 84 28 112 21"/></svg>Docente</span><span>Representante</span></p>
     </div>
    </div>
    <div class="dm-menu" role="group" hidden></div>
+   <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17l4.6-4.2 2.9 6.4 2.9-1.3-2.9-6.3h6.2z"/></svg>
    <p class="dm-voz oculto-visual" aria-live="polite"></p>
   </div>
-  <p class="dm-nota">Demostración con estudiantes ficticios y las mismas cuentas del SAI. El programa completo hace mucho más.</p>
+  <div class="dm-pie"><button type="button" class="sim-boton" id="demo-play" hidden>Pausar la simulación</button><p class="dm-nota">Toque la hoja cuando quiera y siga usted. Estudiantes ficticios, con las mismas cuentas del SAI.</p></div>
  </div>
 </section>
 <div class="franja"><div class="wrap"><ul>
@@ -149,12 +151,27 @@
 <section class="sec sec-borde" id="instituciones"><span id="como-funciona"></span><span id="autoridades"></span><span id="inspeccion"></span>
  <div class="wrap">
   <div class="cabeza"><h2 class="titulo">Una nota, y todo el colegio al día</h2><p class="bajada">El docente la escribe una sola vez. Lo demás llega a quien lo necesita, cada uno en su módulo.</p></div>
-  <ol class="viaje">
-   <li><div><h3>El docente califica</h3><p>En su computadora o en el celular, con o sin internet. Al conectarse, sus notas y su asistencia salen hacia el tutor.</p></div></li>
-   <li class="con-img"><div><h3>El tutor recibe el curso completo</h3><p>Todas las asignaturas en una sola hoja, con los promedios hechos y en rojo lo que baja de 7. De ahí salen los boletines y el acta de la Junta.</p></div><img class="captura" src="assets/img/sai/sabana-1400.webp" srcset="assets/img/sai/sabana-800.webp 800w, assets/img/sai/sabana-1400.webp 1400w" sizes="(min-width: 900px) 620px, 92vw" width="1400" height="641" alt="El tutor ve las notas de todas las asignaturas del curso" loading="lazy" decoding="async"></li>
-   <li><div><h3>Las autoridades ven la institución</h3><p>Inspección lleva asistencia y convivencia; Vicerrectorado, las notas y los avales; Rectorado y Secretaría, indicadores, actas y certificados. El DECE trabaja en su propio módulo, aparte del aula.</p></div></li>
-   <li class="con-img"><div><h3>La familia lo ve en su teléfono</h3><p>El representante entra al portal o a la app SAI Familia y mira cada asignatura, cómo se formó la nota y qué falta entregar.</p></div><img class="captura" src="assets/img/sai/familia-1400.webp" srcset="assets/img/sai/familia-800.webp 800w, assets/img/sai/familia-1400.webp 1400w" sizes="(min-width: 900px) 620px, 92vw" width="1400" height="766" alt="Las calificaciones de una estudiante en el portal de familias" loading="lazy" decoding="async"></li>
-  </ol>
+  <div class="sim" id="viaje">
+   <ol class="sim-pasos">
+    <li><button type="button" data-paso="0" aria-current="step"><b>El docente califica</b><span>En su computadora o en el celular, con o sin internet. Al conectarse, sus notas y su asistencia salen hacia el tutor.</span></button></li>
+    <li><button type="button" data-paso="1"><b>El tutor recibe el curso completo</b><span>Todas las asignaturas en una sola hoja, con los promedios hechos y en rojo lo que baja de 7. De ahí salen los boletines y el acta de la Junta.</span></button></li>
+    <li><button type="button" data-paso="2"><b>Las autoridades ven la institución</b><span>Inspección lleva asistencia y convivencia; Vicerrectorado, las notas y los avales; Rectorado y Secretaría, indicadores, actas y certificados.</span></button></li>
+    <li><button type="button" data-paso="3"><b>La familia lo ve en su teléfono</b><span>Cuando el tutor publica el boletín, el representante mira cada asignatura y cómo se formó la nota.</span></button></li>
+   </ol>
+   <div class="sim-mesa" role="img" aria-label="Simulación: una nota de Matemática pasa del docente al tutor, a las autoridades y a la familia">
+    <div class="sim-panel activo" data-p="0"><p class="sp-cab"><b>Docente</b><i class="sp-red">Sin internet</i></p><div class="sp-cuerpo"><p class="sp-tit">Matemática, 9.º «A»</p>
+     <div class="sp-fila"><span>Naranjo Camila</span><em>9,00</em><strong>9,35</strong></div><div class="sp-fila yo"><span>Morocho Kevin</span><em class="sp-examen"></em><strong class="sp-nota">—</strong></div><div class="sp-fila"><span>Paguay Bryan</span><em>5,50</em><strong class="baja">5,86</strong></div><p class="sp-pie sp-guardado">Falta el examen de Kevin</p></div></div>
+    <div class="sim-panel" data-p="1"><p class="sp-cab"><b>Tutor de curso</b><i class="sp-cuantas">3 de 4 asignaturas</i></p><div class="sp-cuerpo"><table class="sp-sabana"><thead><tr><th></th><th>Cien.</th><th>Leng.</th><th>Soc.</th><th>Mat.</th><th>Prom.</th></tr></thead><tbody></tbody></table><p class="sp-boton">Publicar boletín al portal</p></div></div>
+    <div class="sim-panel" data-p="2"><p class="sp-cab"><b>Vicerrectorado</b><i>9.º «A»</i></p><div class="sp-cuerpo"><p class="sp-tit">Promedio por asignatura</p><div class="sp-barras"></div></div></div>
+    <div class="sim-panel" data-p="3"><p class="sp-cab"><b>SAI Familia</b><i>Morocho Kevin</i></p><div class="sp-cuerpo"><div class="sp-fila"><span>Ciencias Naturales</span><strong>8,10</strong></div><div class="sp-fila"><span>Lengua y Literatura</span><strong>7,90</strong></div><div class="sp-fila yo"><span>Matemática</span><strong class="sp-fam">—</strong></div><div class="sp-detalle"><p>Cómo se forma la nota</p><div><span>Insumos 70 %</span><b>7,20</b></div><div><span>Proyecto 15 %</span><b>7,00</b></div><div><span>Examen 15 %</span><b>8,50</b></div></div></div></div>
+    <span class="sim-ficha" aria-hidden="true">7,36</span>
+   </div>
+   <p class="sim-ctrl"><button type="button" class="sim-boton" id="viaje-play" hidden>Pausar</button><span>Simulación con datos de ejemplo.</span></p>
+  </div>
+  <div class="reales"><h3>Así se ven en el SAI</h3><div>
+   <figure><img class="captura" src="assets/img/sai/sabana-1400.webp" srcset="assets/img/sai/sabana-800.webp 800w, assets/img/sai/sabana-1400.webp 1400w" sizes="(min-width: 900px) 600px, 92vw" width="1400" height="641" alt="El tutor ve las notas de todas las asignaturas del curso" loading="lazy" decoding="async"><figcaption>Las notas del curso, en el módulo del tutor</figcaption></figure>
+   <figure><img class="captura" src="assets/img/sai/familia-1400.webp" srcset="assets/img/sai/familia-800.webp 800w, assets/img/sai/familia-1400.webp 1400w" sizes="(min-width: 900px) 480px, 92vw" width="1400" height="766" alt="Las calificaciones de una estudiante en el portal de familias" loading="lazy" decoding="async"><figcaption>El portal de familias</figcaption></figure>
+  </div></div>
   <div class="cole">
    <div><h3>¿Es para todo su colegio?</h3><p>Díganos cuántos docentes son y qué autoridades lo van a usar. Le enviamos la propuesta, y cada docente se conecta con el código de la institución.</p></div>
    <a class="btn btn-rojo" href="#" data-chat="Hola, escribo por una institución y quiero una propuesta del Sistema Académico SAI">Pedir una propuesta</a>
@@ -178,10 +195,16 @@
 </section>
 <section class="sec sec-borde" id="complementos"><span id="conexion"></span>
  <div class="wrap">
-  <div class="cabeza"><h2 class="titulo">Su trabajo se queda con usted</h2></div>
+  <div class="cabeza"><h2 class="titulo">Pase lista en el celular. Ya está en su computadora.</h2><p class="bajada">Toque un nombre para marcarlo. Después corte la WiFi, siga marcando y vuelva a conectarla: no se pierde nada.</p></div>
+  <div class="lista-sim" id="asistencia">
+   <div class="ls-tel"><p class="ls-cab"><b>Asistencia</b><span>9.º «A»</span></p><ul></ul></div>
+   <div class="ls-medio"><button type="button" class="ls-wifi" aria-pressed="true"><i aria-hidden="true"></i><span>WiFi conectada</span></button><p class="ls-cola" aria-live="polite">Todo al día</p></div>
+   <div class="ls-pc"><p class="ls-cab"><b>Su computadora</b><span class="ls-cuenta"></span></p><table><thead><tr><th scope="col">Estudiante</th><th scope="col">Hoy</th></tr></thead><tbody></tbody></table></div>
+   <span class="sim-ficha" aria-hidden="true"></span>
+  </div>
   <div class="interno">
    <div><h3>En su computadora</h3><p>Sus estudiantes y sus notas se guardan en su equipo. Si deja de pagar, nada se borra.</p></div>
-   <div><h3>También en el celular</h3><p>Se empareja una sola vez con un código QR y se pone al día por la WiFi. Pase lista en el aula y aparece en su computadora. Con Premium suma una segunda computadora.</p></div>
+   <div><h3>También en el celular</h3><p>Se empareja una sola vez con un código QR. Viene en los planes Pro y Premium; con Premium suma una segunda computadora.</p></div>
    <div><h3>Con copia de respaldo</h3><p>Se guarda sola cada media hora y al cerrar. Actualizar el sistema no toca sus datos.</p></div>
   </div>
  </div>
@@ -420,7 +443,8 @@
 <script src="js/precios.js?v=20261222a" defer></script>
 <!-- Chat de Fismatt (asistente de ventas y soporte) -->
 <script src="https://agente-whatsapp.fabiancacuango1.workers.dev/widget.js" data-producto="sai" defer></script>
-<script src="js/demo.js?v=20261222a" defer></script>
+<script src="js/demo.js?v=20261222d" defer></script>
+<script src="js/simula.js?v=20261222d" defer></script>
 <script src="js/vivo.js?v=20261222a" defer></script>
 </body>
 </html>

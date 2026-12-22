@@ -82,6 +82,7 @@
     var tabla = caja.querySelector('.dm-tabla'), papel = caja.querySelector('.dm-papel'),
         pista = caja.querySelector('.dm-pista'), voz = caja.querySelector('.dm-voz'), menu = caja.querySelector('.dm-menu');
     var celdaMenu = null, antesDeLlenar = null;
+    var piloto = false;   // la simulación (simula.js) está moviendo la hoja: no roba el foco ni habla
 
     function f2(n) { return n.toFixed(2).replace('.', ','); }
     function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -206,7 +207,12 @@
     }
 
     // ── El informe ────────────────────────────────────────────────────────
-    var ultimo = '';
+    var ultimo = '', quien = '', estaba = false, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Una hoja nueva sale como de la impresora y la firma se traza.
+    function imprimir(entera) {
+        papel.classList.remove('sale'); if (!entera || quieto) return;
+        void papel.offsetWidth; papel.classList.add('sale');
+    }
     function pintarPapel(h, f) {
         var r = resultado(h, f), lista = completa(f);
         papel.querySelector('.pp-titulo').textContent = h.titulo;
@@ -237,9 +243,11 @@
             txt = 'Cívica se valora con palabras; no lleva número.';
         }
         var p = papel.querySelector('.pp-texto'); p.textContent = txt; p.classList.toggle('alerta', baja);
+        papel.querySelector('.pp-firma').classList.toggle('si', lista);
         var firma = actual + h.elegido + JSON.stringify(f[1]);
         if (firma !== ultimo) {
-            if (ultimo && lista) { papel.classList.remove('nuevo'); void papel.offsetWidth; papel.classList.add('nuevo'); voz.textContent = f[0] + ': ' + papel.querySelector('.pp-nota').textContent + '. ' + txt; }
+            var otro = quien !== actual + h.elegido, antesLista = estaba; quien = actual + h.elegido; estaba = lista;
+            if (ultimo && lista) { papel.classList.remove('nuevo'); void papel.offsetWidth; papel.classList.add('nuevo'); imprimir(lista && !antesLista || otro); if (!piloto) voz.textContent = f[0] + ': ' + papel.querySelector('.pp-nota').textContent + '. ' + txt; }
             ultimo = firma;
         }
     }
@@ -247,6 +255,7 @@
     // ── La pista: qué probar ahora ────────────────────────────────────────
     function boton(txt, fn) { var b = el('button', '', txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
     function pintarPista(h, f) {
+        if (piloto) return;
         pista.textContent = '';
         var falta = f[1].findIndex(function (v) { return v === null || v === ''; });
         if (antesDeLlenar) {
@@ -271,6 +280,16 @@
         pista.appendChild(boton('Empezar de nuevo', function () { hojas = JSON.parse(inicio); hojas.palabras.escala = PALABRAS; hojas.letras.escala = LETRAS; pintarHoja(); }));
     }
 
+    // Una columna llena cae fila por fila.
+    function caer(j) {
+        if (quieto || !tabla.animate) return;
+        tabla.querySelectorAll('tbody tr').forEach(function (tr, i) {
+            var c = tr.querySelectorAll('.dm-celda')[j], t = tr.querySelector('td.dm-res');
+            c.animate([{ transform: 'translateY(-14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, delay: i * 80, fill: 'backwards', easing: 'cubic-bezier(.16,.84,.3,1)' });
+            t.animate([{ transform: 'scale(1.35)' }, { transform: 'none' }], { duration: 300, delay: 160 + i * 80, easing: 'ease-out' });
+        });
+    }
+
     // ── Elegir palabra o letra ────────────────────────────────────────────
     function abrirMenu(desde, i, j) {
         var h = hojas[actual];
@@ -282,7 +301,7 @@
             var b = boton(k, function () {
                 if (i < 0) { antesDeLlenar = JSON.stringify(h.filas); h.filas.forEach(function (f) { f[1][j] = k; }); }
                 else { antesDeLlenar = null; h.filas[i][1][j] = k; }
-                var d = desde; cerrarMenu(); refrescar(); d.focus();
+                var d = desde; cerrarMenu(); refrescar(); if (i < 0) caer(j); if (!piloto) d.focus({ preventScroll: true });
             });
             b.className = clase(h, k);
             menu.appendChild(b);
@@ -292,7 +311,7 @@
         var x = Math.max(8, Math.min(a.left - c.left, c.width - menu.offsetWidth - 8));
         menu.style.left = x + 'px';
         menu.style.top = (a.bottom - c.top + 6) + 'px';
-        menu.querySelector('button').focus({ preventScroll: true });
+        if (!piloto) menu.querySelector('button').focus({ preventScroll: true });
     }
     function cerrarMenu() { menu.hidden = true; celdaMenu = null; }
     document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && e.target !== celdaMenu) cerrarMenu(); });
@@ -309,4 +328,13 @@
     document.querySelectorAll('a[data-probar]').forEach(function (a) { a.addEventListener('click', function () { ver(a.dataset.probar); }); });
     caja.classList.add('viva');
     ver('numeros');
+
+    // Lo que usa la simulación de la portada (simula.js).
+    function denuevo() { hojas = JSON.parse(inicio); hojas.palabras.escala = PALABRAS; hojas.letras.escala = LETRAS; antesDeLlenar = null; }
+    raiz.SaiDemo = {
+        caja: caja, menu: menu, cuentas: cuentas,
+        piloto: function (si) { piloto = si; if (!si) { cerrarMenu(); refrescar(); } },
+        ver: function (cual, limpio) { if (limpio) denuevo(); ver(cual); },
+        decir: function (t) { pista.textContent = ''; pista.appendChild(el('span', '', t)); }
+    };
 })(this);
