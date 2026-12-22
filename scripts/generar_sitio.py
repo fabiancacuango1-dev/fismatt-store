@@ -242,7 +242,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, activa='', guiones=('sai',), extra
 <meta property="og:description" content="{descripcion}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="https://fis-matt.com/assets/img/productos/app-estudiantes.png">
+<meta property="og:image" content="https://fis-matt.com/assets/img/sai/compartir.jpg">
 <meta property="og:site_name" content="FISMATT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="{raiz}assets/img/favicon.svg">
