@@ -183,8 +183,8 @@
         inicio: 'Respaldo → Buscar actualizaciones.',
         html: vt('Respaldo', 'Versión <span class="ver">10.27.0</span>', '<div class="cif"><div><b>32</b>Estudiantes</div><div><b>1.240</b>Notas</div><div><b>96</b>Listas</div><div><b>18</b>Informes</div></div><div class="rest"><span class="tx">Sus datos, antes de actualizar</span><i><u></u></i></div><div class="bt">Buscar actualizaciones</div>'),
         guion: async function (h) {
-            await h.e(800); await h.clic('.bt'); h.suelta(); h.pon('.bt', 'Actualizando…'); h.pon('.tx', 'Instalando la 10.28.0'); h.di('Usted decide cuándo: el sistema no interrumpe.'); h.$('.rest u').style.width = '100%'; await h.e(1700);
-            h.pon('.ver', '10.28.0'); h.late('.ver'); h.pon('.tx', 'Sus datos, después: los mismos'); h.$('.rest').classList.add('si'); h.$('.bt').classList.add('si'); h.pon('.bt', 'Al día'); for (var b of h.$$('.cif b')) { h.late(b); await h.e(150); }
+            await h.e(800); await h.clic('.bt'); h.suelta(); h.pon('.bt', 'Actualizando…'); h.pon('.tx', 'Instalando la 10.36.1'); h.di('Usted decide cuándo: el sistema no interrumpe.'); h.$('.rest u').style.width = '100%'; await h.e(1700);
+            h.pon('.ver', '10.36.1'); h.late('.ver'); h.pon('.tx', 'Sus datos, después: los mismos'); h.$('.rest').classList.add('si'); h.$('.bt').classList.add('si'); h.pon('.bt', 'Al día'); for (var b of h.$$('.cif b')) { h.late(b); await h.e(150); }
             h.di('La versión cambia; su trabajo se queda donde está.');
         }
     };
