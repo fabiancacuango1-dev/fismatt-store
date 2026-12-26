@@ -7,7 +7,7 @@
       "win": "https://github.com/fabiancacuango1-dev/fismatt-store/releases/download/v5.42.0/SistemaAcademico-v5.42.0-Windows-Setup.exe",
       "mac": "https://github.com/fabiancacuango1-dev/fismatt-store/releases/download/v5.42.0/SistemaAcademico-v5.42.0-macOS.dmg",
       "apk": "https://play.google.com/store/apps/details?id=com.fismatt.sistemaacademico",
-      "familia": "https://github.com/fabiancacuango1-dev/fismatt-store/releases/download/v4.95.0/SAI-Familia-PortalPadres-2.0.0.apk",
+      "familia": "https://github.com/fabiancacuango1-dev/fismatt-store/releases/download/sai-familia-2.1.1/SAI-Familia-PortalPadres-2.1.1.apk",
       "sha": "https://github.com/fabiancacuango1-dev/fismatt-store/releases/download/v5.42.0/SHA256SUMS-Windows.txt"
     },
     "planes": [
@@ -52,7 +52,7 @@
   "familia": {
     "nombre": "SAI Familia",
     "version": "2.0.0",
-    "descarga": "https://github.com/fabiancacuango1-dev/fismatt-store/releases/download/v4.95.0/SAI-Familia-PortalPadres-2.0.0.apk",
+    "descarga": "https://github.com/fabiancacuango1-dev/fismatt-store/releases/download/sai-familia-2.1.1/SAI-Familia-PortalPadres-2.1.1.apk",
     "portal": "https://portal-padres-sai.web.app"
   },
   "herramientas": [
